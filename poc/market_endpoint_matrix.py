@@ -60,7 +60,7 @@ def _request(environment: str, path: str, params: dict[str, Any]) -> dict[str, A
         raise ValueError("unknown public route")
     query = urllib.parse.urlencode(params)
     url = HOSTS[environment] + path + ("?" + query if query else "")
-    request = urllib.request.Request(url, headers={"User-Agent": "futures-ecosystem-poc/0.1"})
+    request = urllib.request.Request(url, headers={"User-Agent": "mavoryx/0.1"})
     started = time.monotonic()
     requested_at = datetime.now(timezone.utc).isoformat()
     try:

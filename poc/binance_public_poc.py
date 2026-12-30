@@ -33,7 +33,7 @@ def fetch(url: str, timeout: float = 12.0) -> bytes:
     if url != NEWS and (parsed.scheme != "https" or parsed.netloc != "demo-fapi.binance.com"
                         or parsed.path not in paths or parsed.fragment):
         raise ValueError("unapproved public route")
-    request = urllib.request.Request(url, headers={"User-Agent": "futures-ecosystem-poc/0.1"})
+    request = urllib.request.Request(url, headers={"User-Agent": "mavoryx/0.1"})
     with urllib.request.build_opener(NoRedirect).open(request, timeout=timeout) as response:
         body = response.read(2_000_001)
         if len(body) > 2_000_000:

@@ -1,4 +1,4 @@
-# 01　AI 合约 Agent 技术生态调研
+# Mavoryx 项目调研｜01　AI 合约 Agent 技术生态调研
 
 核查日期为 2026-12-30 UTC。接口观测覆盖 12 月 29 至 30 日。结论仅适用于 Binance USDⓈ-M、BTCUSDT / ETHUSDT / SOLUSDT、15 分钟收盘决策与低于 100 USDT 的模拟组合。
 

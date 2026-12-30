@@ -1,4 +1,4 @@
-# 06　PoC 验证结果
+# Mavoryx 项目调研｜06　PoC 验证结果
 
 观测时间为 2026-12-29 至 2026-12-30 UTC。主机为 macOS Apple Silicon，项目复核环境为 Python 3.12.14、uv 0.12.5 和 pytest 9.2.0。没有连接真实 Binance 账户、创建密钥、发起签名调用、下单、撤单或划转。生产公开市场接口只用于无认证的行情和规则对照。
 
@@ -89,3 +89,7 @@ PYTHONDONTWRITEBYTECODE=1 uv run --locked --offline pytest -p no:cacheprovider -
 ```
 
 本次项目环境通过 **22 项测试**。复核用例在[基础测试](../poc/test_poc.py)和[离线回放测试](../poc/test_review.py)。没有安装或运行 Freqtrade、Hummingbot、CCXT 和交易 SDK。它们的能力依据固定源码及官方文档。没有完成完整策略回测，也没有任何盈利或可上实盘的验证结论。
+
+## 后续开发补记
+
+上述段落记录生态调研时的 PoC 状态。之后已建立独立的 macOS Apple Silicon Freqtrade 2026.11 环境，并用本地校验过的 Binance Vision 档案执行四组离线策略基线和逐笔账本审计。最新测试统计见阶段报告。该开发样本内策略亏损，研究参数和完整限制见[第一阶段结果](08-first-phase-development.md)。本次补记没有执行真实模型 API、Binance 私有 Demo 或真实订单。
