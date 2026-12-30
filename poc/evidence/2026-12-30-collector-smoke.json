@@ -1,0 +1,49 @@
+{
+  "started_at": "2026-12-30T02:40:49.115349+00:00",
+  "source_sha256": "c93974a1d410d2f2828e3cc319d63df40d816ea63c952c99db9caf661117269d",
+  "offline_injected_news_cases": [
+    {
+      "mock_failure": "429",
+      "preserved_market_records": 10,
+      "status": "partial",
+      "error": {
+        "type": "HTTPError",
+        "http_status": 429
+      }
+    },
+    {
+      "mock_failure": "missing",
+      "preserved_market_records": 10,
+      "status": "partial",
+      "error": {
+        "type": "empty_feed"
+      }
+    },
+    {
+      "mock_failure": "malformed",
+      "preserved_market_records": 10,
+      "status": "partial",
+      "error": {
+        "type": "ParseError",
+        "http_status": 3
+      }
+    },
+    {
+      "mock_failure": "timeout",
+      "preserved_market_records": 10,
+      "status": "partial",
+      "error": {
+        "type": "TimeoutError",
+        "http_status": null
+      }
+    }
+  ],
+  "public_summary_file": "poc/evidence/2026-12-30T024055507647Z-summary.json",
+  "public_snapshot": "poc/evidence/2026-12-30T024055507647Z-public-snapshot.jsonl",
+  "closed_15m_counts": {
+    "BTCUSDT": 2,
+    "ETHUSDT": 2,
+    "SOLUSDT": 2
+  },
+  "public_snapshot_check": "passed"
+}

@@ -1,0 +1,16 @@
+{
+  "source": "binance_usdm_demo_public_websocket",
+  "host": "demo-fstream.binance.com",
+  "stream": "btcusdt@markPrice@1s",
+  "retrieved_at": "2026-12-30T01:34:06.155969+00:00",
+  "connect_and_first_event_ms": 1360.11,
+  "symbol": "BTCUSDT",
+  "event_type": "markPriceUpdate",
+  "event_time_ms": 1798594446000,
+  "mark_price": "48155.25505435",
+  "index_price": "48226.16086957",
+  "funding_rate": "0.00006054",
+  "next_funding_time_ms": 1798617600000,
+  "authenticated": false,
+  "order_action": false
+}

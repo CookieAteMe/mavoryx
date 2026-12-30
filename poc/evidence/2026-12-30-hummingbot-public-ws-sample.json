@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "authenticated": false,
+  "order_action": false,
+  "observed_by_temporary_websockets_client": true,
+  "samples": [
+    {
+      "connector_release": "hummingbot-v2.18.0",
+      "host": "stream.binancefuture.com",
+      "url_path": "/ws/btcusdt@markPrice@1s",
+      "received_at": "2026-12-30T01:51:25.164722+00:00",
+      "event_type": "markPriceUpdate",
+      "symbol": "BTCUSDT",
+      "mark_price": "48227.20000000",
+      "event_time_ms": 1798595485000
+    },
+    {
+      "connector_release": "current-demo-host",
+      "host": "demo-fstream.binance.com",
+      "url_path": "/ws/btcusdt@markPrice@1s",
+      "received_at": "2026-12-30T01:51:27.147477+00:00",
+      "event_type": "markPriceUpdate",
+      "symbol": "BTCUSDT",
+      "mark_price": "48227.20000000",
+      "event_time_ms": 1798595487000
+    }
+  ],
+  "limitations": "Each URL yielded one public frame. This does not test authentication, orders, reconnects, or account streams."
+}

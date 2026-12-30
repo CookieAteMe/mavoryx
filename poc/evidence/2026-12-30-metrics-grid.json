@@ -1,0 +1,15 @@
+{
+  "url": "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2026-12-20.zip",
+  "sha256": "6ad499ea1d7196a71c7ab50cbde9e101e6dad706271fc12b39c14708fce20e38",
+  "observed_at": "2026-12-30T02:31:38.700160+00:00",
+  "count": 288,
+  "unique": 288,
+  "sorted": false,
+  "first": "2026-12-20 00:00:00",
+  "last": "2026-12-20 23:40:00",
+  "min": "2026-12-20 00:00:00",
+  "max": "2026-12-20 23:55:00",
+  "missing_5m": [],
+  "extra_5m": [],
+  "repeated": {}
+}

@@ -1,0 +1,91 @@
+[
+  {
+    "url": "https://data.binance.vision/data/futures/um/daily/klines/BTCUSDT/15m/BTCUSDT-15m-2026-12-20.zip",
+    "source": "binance_vision_um_public",
+    "observed_at": "2026-12-30T02:25:55.140346+00:00",
+    "sha256": "4dea4089f82132ff6a37526e5f36c32cbea3d58c0329a28c6db401a4fcfdb038",
+    "checksum_match": true,
+    "columns": [
+      "open_time",
+      "open",
+      "high",
+      "low",
+      "close",
+      "volume",
+      "close_time",
+      "quote_volume",
+      "count",
+      "taker_buy_volume",
+      "taker_buy_quote_volume",
+      "ignore"
+    ],
+    "data_rows": 96,
+    "first_row": [
+      "1797724800000",
+      "47056.50",
+      "47061.90",
+      "46767.30",
+      "46912.50",
+      "2359.938",
+      "1797725699999",
+      "110678785.65910",
+      "54094",
+      "925.775",
+      "43422010.91830",
+      "0"
+    ],
+    "last_row": [
+      "1797810300000",
+      "46332.90",
+      "46450.00",
+      "46305.00",
+      "46418.30",
+      "1192.283",
+      "1797811199999",
+      "55305772.81900",
+      "31264",
+      "683.290",
+      "31695107.85750",
+      "0"
+    ],
+    "complete_15m_grid": true
+  },
+  {
+    "url": "https://data.binance.vision/data/futures/um/daily/metrics/BTCUSDT/BTCUSDT-metrics-2026-12-20.zip",
+    "source": "binance_vision_um_public",
+    "observed_at": "2026-12-30T02:25:56.372824+00:00",
+    "sha256": "6ad499ea1d7196a71c7ab50cbde9e101e6dad706271fc12b39c14708fce20e38",
+    "checksum_match": true,
+    "columns": [
+      "create_time",
+      "symbol",
+      "sum_open_interest",
+      "sum_open_interest_value",
+      "count_toptrader_long_short_ratio",
+      "sum_toptrader_long_short_ratio",
+      "count_long_short_ratio",
+      "sum_taker_long_short_vol_ratio"
+    ],
+    "data_rows": 288,
+    "first_row": [
+      "2026-12-20 00:00:00",
+      "BTCUSDT",
+      "114113.0080000000000000",
+      "5370060470.9546880000000000",
+      "2.18452991",
+      "2.05808600",
+      "1.88761438",
+      "0.64424200"
+    ],
+    "last_row": [
+      "2026-12-20 23:40:00",
+      "BTCUSDT",
+      "111293.8010000000000000",
+      "5151155673.6243000000000000",
+      "2.69223470",
+      "1.96725100",
+      "2.29076141",
+      "0.77369000"
+    ]
+  }
+]

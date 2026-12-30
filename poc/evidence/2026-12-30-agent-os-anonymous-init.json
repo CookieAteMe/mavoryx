@@ -1,0 +1,12 @@
+{
+  "run_at": "2026-12-30T02:04:19.286313+00:00",
+  "endpoint": "https://agent.binance.com/mcp/agentic",
+  "method": "POST",
+  "operation": "unauthenticated MCP initialize",
+  "credentials_sent": false,
+  "account_or_trading_action": false,
+  "http_status": 401,
+  "content_type": null,
+  "www_authenticate": "Bearer resource_metadata=\"https://agent.binance.com/.well-known/oauth-protected-resource/gateway-mcp\"",
+  "response_body_prefix": ""
+}

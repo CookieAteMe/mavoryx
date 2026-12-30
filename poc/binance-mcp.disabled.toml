@@ -1,0 +1,6 @@
+# Isolated config fixture for offline inspection only. Never authorize from this file.
+[mcp_servers.binance-mcp-server]
+url = "https://agent.binance.com/mcp/agentic"
+oauth_client_id = "codex"
+enabled = false
+enabled_tools = []

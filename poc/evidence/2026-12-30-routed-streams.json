@@ -1,0 +1,76 @@
+{
+  "scope": "public_market_first_frame_only",
+  "rows": [
+    {
+      "profile": "demo",
+      "host": "demo-fstream.binance.com",
+      "path": "/market/ws/btcusdt@markPrice@1s",
+      "authenticated": false,
+      "order_action": false,
+      "frame": {
+        "e": "markPriceUpdate",
+        "s": "BTCUSDT",
+        "E": 1798597320000,
+        "p": "48225.94141304",
+        "i": "48231.06347826",
+        "r": "0.00007458",
+        "T": 1798617600000
+      },
+      "ok": true,
+      "observed_at": "2026-12-30T02:22:02.167684+00:00"
+    },
+    {
+      "profile": "demo",
+      "host": "demo-fstream.binance.com",
+      "path": "/public/ws/btcusdt@depth5@100ms",
+      "authenticated": false,
+      "order_action": false,
+      "frame": {
+        "e": "depthUpdate",
+        "s": "BTCUSDT",
+        "E": 1798597322747,
+        "T": 1798597322746,
+        "U": 519368836278,
+        "u": 519368839518
+      },
+      "ok": true,
+      "observed_at": "2026-12-30T02:22:04.828994+00:00"
+    },
+    {
+      "profile": "hummingbot_2.18.0",
+      "host": "stream.binancefuture.com",
+      "path": "/market/stream?streams=btcusdt@markPrice@1s",
+      "authenticated": false,
+      "order_action": false,
+      "frame": {
+        "e": "markPriceUpdate",
+        "s": "BTCUSDT",
+        "E": 1798597326000,
+        "p": "48234.82197464",
+        "i": "48240.02934783",
+        "r": "0.00007458",
+        "T": 1798617600000
+      },
+      "ok": true,
+      "observed_at": "2026-12-30T02:22:08.152352+00:00"
+    },
+    {
+      "profile": "sdk_common_4.11.1",
+      "host": "fstream.binancefuture.com",
+      "path": "/market/ws/btcusdt@markPrice@1s",
+      "authenticated": false,
+      "order_action": false,
+      "frame": {
+        "e": "markPriceUpdate",
+        "s": "BTCUSDT",
+        "E": 1798597330000,
+        "p": "48240.85719203",
+        "i": "48246.06456522",
+        "r": "0.00007458",
+        "T": 1798617600000
+      },
+      "ok": true,
+      "observed_at": "2026-12-30T02:22:12.161486+00:00"
+    }
+  ]
+}

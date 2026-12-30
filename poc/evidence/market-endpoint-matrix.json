@@ -1,0 +1,363 @@
+{
+  "schema_version": 1,
+  "run_at": "2026-12-29T22:09:38.729874+00:00",
+  "note": "Demo and live-public responses are separate; never use this artifact as an account snapshot or trading signal.",
+  "results": [
+    {
+      "environment": "demo_public",
+      "method": "GET",
+      "path": "/fapi/v1/time",
+      "params": {},
+      "http_status": 200,
+      "content_type": "application/json",
+      "body_kind": "json",
+      "body_bytes": 28,
+      "sample_fields": [
+        "serverTime"
+      ],
+      "sample": {
+        "serverTime": 1798582173587
+      },
+      "retrieved_at": "2026-12-29T22:09:33.104202+00:00",
+      "elapsed_ms": 551.74,
+      "authenticated": false,
+      "order_action": false
+    },
+    {
+      "environment": "demo_public",
+      "method": "GET",
+      "path": "/fapi/v1/exchangeInfo",
+      "params": {},
+      "http_status": 200,
+      "content_type": "application/json",
+      "body_kind": "json",
+      "body_bytes": 907399,
+      "sample_fields": [
+        "serverTime",
+        "symbols",
+        "timezone"
+      ],
+      "sample": {
+        "timezone": "UTC",
+        "serverTime": 1798419661733,
+        "symbols": [
+          {
+            "symbol": "BTCUSDT",
+            "status": "TRADING",
+            "filters": [
+              {
+                "filterType": "PRICE_FILTER",
+                "tickSize": "0.10",
+                "maxPrice": "809484",
+                "minPrice": "261.10"
+              },
+              {
+                "filterType": "LOT_SIZE",
+                "minQty": "0.0001",
+                "stepSize": "0.0001",
+                "maxQty": "1000"
+              },
+              {
+                "filterType": "MIN_NOTIONAL",
+                "notional": "50"
+              }
+            ]
+          },
+          {
+            "symbol": "ETHUSDT",
+            "status": "TRADING",
+            "filters": [
+              {
+                "filterType": "PRICE_FILTER",
+                "minPrice": "39.86",
+                "maxPrice": "306177",
+                "tickSize": "0.01"
+              },
+              {
+                "maxQty": "10000",
+                "stepSize": "0.001",
+                "filterType": "LOT_SIZE",
+                "minQty": "0.001"
+              },
+              {
+                "filterType": "MIN_NOTIONAL",
+                "notional": "20"
+              }
+            ]
+          },
+          {
+            "symbol": "SOLUSDT",
+            "status": "TRADING",
+            "filters": [
+              {
+                "maxPrice": "6857",
+                "filterType": "PRICE_FILTER",
+                "minPrice": "0.4200",
+                "tickSize": "0.0100"
+              },
+              {
+                "filterType": "LOT_SIZE",
+                "minQty": "0.01",
+                "maxQty": "1000000",
+                "stepSize": "0.01"
+              },
+              {
+                "notional": "5",
+                "filterType": "MIN_NOTIONAL"
+              }
+            ]
+          }
+        ]
+      },
+      "retrieved_at": "2026-12-29T22:09:33.656262+00:00",
+      "elapsed_ms": 990.91,
+      "authenticated": false,
+      "order_action": false
+    },
+    {
+      "environment": "demo_public",
+      "method": "GET",
+      "path": "/fapi/v1/openInterest",
+      "params": {
+        "symbol": "BTCUSDT"
+      },
+      "http_status": 200,
+      "content_type": "application/json",
+      "body_kind": "json",
+      "body_bytes": 73,
+      "sample_fields": [
+        "openInterest",
+        "symbol",
+        "time"
+      ],
+      "sample": {
+        "symbol": "BTCUSDT",
+        "openInterest": "596940144.2010",
+        "time": 1798582170112
+      },
+      "retrieved_at": "2026-12-29T22:09:34.670975+00:00",
+      "elapsed_ms": 567.8,
+      "authenticated": false,
+      "order_action": false
+    },
+    {
+      "environment": "demo_public",
+      "method": "GET",
+      "path": "/fapi/v1/depth",
+      "params": {
+        "symbol": "BTCUSDT",
+        "limit": 5
+      },
+      "http_status": 200,
+      "content_type": "application/json",
+      "body_kind": "json",
+      "body_bytes": 313,
+      "sample_fields": [
+        "E",
+        "T",
+        "asks",
+        "bids",
+        "lastUpdateId"
+      ],
+      "sample": {
+        "lastUpdateId": 519192825680,
+        "E": 1798582175745,
+        "T": 1798582175732,
+        "bids": [
+          [
+            "48051.90",
+            "60.1020"
+          ],
+          [
+            "48051.70",
+            "732.6256"
+          ],
+          [
+            "48051.60",
+            "0.0255"
+          ],
+          [
+            "48051.50",
+            "73.7604"
+          ],
+          [
+            "48051.30",
+            "50.9341"
+          ]
+        ],
+        "asks": [
+          [
+            "48077.80",
+            "64.4419"
+          ],
+          [
+            "48078.00",
+            "98.8166"
+          ],
+          [
+            "48078.20",
+            "98.8166"
+          ],
+          [
+            "48078.60",
+            "98.8166"
+          ],
+          [
+            "48078.70",
+            "98.8166"
+          ]
+        ]
+      },
+      "retrieved_at": "2026-12-29T22:09:35.238992+00:00",
+      "elapsed_ms": 627.23,
+      "authenticated": false,
+      "order_action": false
+    },
+    {
+      "environment": "demo_public",
+      "method": "GET",
+      "path": "/futures/data/openInterestHist",
+      "params": {
+        "symbol": "BTCUSDT",
+        "period": "15m",
+        "limit": 1
+      },
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "body_kind": "text",
+      "body_bytes": 2,
+      "sample_fields": [],
+      "sample": "ok",
+      "retrieved_at": "2026-12-29T22:09:35.866453+00:00",
+      "elapsed_ms": 525.64,
+      "authenticated": false,
+      "order_action": false
+    },
+    {
+      "environment": "demo_public",
+      "method": "GET",
+      "path": "/futures/data/takerlongshortRatio",
+      "params": {
+        "symbol": "BTCUSDT",
+        "period": "15m",
+        "limit": 1
+      },
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "body_kind": "text",
+      "body_bytes": 2,
+      "sample_fields": [],
+      "sample": "ok",
+      "retrieved_at": "2026-12-29T22:09:36.392273+00:00",
+      "elapsed_ms": 549.82,
+      "authenticated": false,
+      "order_action": false
+    },
+    {
+      "environment": "demo_public",
+      "method": "GET",
+      "path": "/futures/data/takerBuySellVol",
+      "params": {
+        "symbol": "BTCUSDT",
+        "period": "15m",
+        "limit": 1
+      },
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "body_kind": "text",
+      "body_bytes": 2,
+      "sample_fields": [],
+      "sample": "ok",
+      "retrieved_at": "2026-12-29T22:09:36.942333+00:00",
+      "elapsed_ms": 527.88,
+      "authenticated": false,
+      "order_action": false
+    },
+    {
+      "environment": "live_public",
+      "method": "GET",
+      "path": "/futures/data/openInterestHist",
+      "params": {
+        "symbol": "BTCUSDT",
+        "period": "15m",
+        "limit": 1
+      },
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "body_kind": "json",
+      "body_bytes": 172,
+      "sample_fields": [
+        "CMCCirculatingSupply",
+        "sumOpenInterest",
+        "sumOpenInterestValue",
+        "symbol",
+        "timestamp"
+      ],
+      "sample": [
+        {
+          "symbol": "BTCUSDT",
+          "sumOpenInterest": "119839.83700000",
+          "sumOpenInterestValue": "5766492379.28963800",
+          "CMCCirculatingSupply": "20131474.16655096",
+          "timestamp": 1798581600000
+        }
+      ],
+      "retrieved_at": "2026-12-29T22:09:37.470443+00:00",
+      "elapsed_ms": 413.89,
+      "authenticated": false,
+      "order_action": false
+    },
+    {
+      "environment": "live_public",
+      "method": "GET",
+      "path": "/futures/data/takerlongshortRatio",
+      "params": {
+        "symbol": "BTCUSDT",
+        "period": "15m",
+        "limit": 1
+      },
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "body_kind": "json",
+      "body_bytes": 94,
+      "sample_fields": [
+        "buySellRatio",
+        "buyVol",
+        "sellVol",
+        "timestamp"
+      ],
+      "sample": [
+        {
+          "buySellRatio": "1.6701",
+          "sellVol": "462.1130",
+          "buyVol": "771.7650",
+          "timestamp": 1798580700000
+        }
+      ],
+      "retrieved_at": "2026-12-29T22:09:37.884549+00:00",
+      "elapsed_ms": 424.53,
+      "authenticated": false,
+      "order_action": false
+    },
+    {
+      "environment": "live_public",
+      "method": "GET",
+      "path": "/futures/data/takerBuySellVol",
+      "params": {
+        "symbol": "BTCUSDT",
+        "period": "15m",
+        "limit": 1
+      },
+      "http_status": 404,
+      "content_type": "text/html",
+      "body_kind": "text",
+      "body_bytes": 1434,
+      "sample_fields": [],
+      "sample": "<!DOCTYPE html>\n<!-- saved from url=(0032)https://www.binance.com/en/error -->\n<html>\n\n<head>\n  <met",
+      "retrieved_at": "2026-12-29T22:09:38.309289+00:00",
+      "elapsed_ms": 420.48,
+      "authenticated": false,
+      "order_action": false
+    }
+  ]
+}

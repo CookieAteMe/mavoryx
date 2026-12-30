@@ -1,0 +1,1 @@
+{"status":"public_only_poc_complete","credentialed":false,"orders_submitted":false,"market_records":10,"news_records":0,"news_feed_sha256":null,"news_error":{"type":"HTTPError","message":"HTTP Error 429: Too Many Requests"},"output":"poc/evidence/2026-12-29T2213Z.jsonl"}

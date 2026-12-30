@@ -1,0 +1,836 @@
+{
+  "schema_version": 1,
+  "run_at": "2026-12-30T02:25:55.034639+00:00",
+  "note": "Demo and live-public responses are separate; never use this artifact as an account snapshot or trading signal.",
+  "results": [
+    {
+      "environment": "demo_public",
+      "method": "GET",
+      "path": "/fapi/v1/time",
+      "params": {},
+      "http_status": 200,
+      "content_type": "application/json",
+      "body_kind": "json",
+      "body_bytes": 28,
+      "sample_fields": [
+        "serverTime"
+      ],
+      "sample": {
+        "serverTime": 1798597542999
+      },
+      "retrieved_at": "2026-12-30T02:25:43.068410+00:00",
+      "requested_at": "2026-12-30T02:25:42.490768+00:00",
+      "elapsed_ms": 577.67,
+      "authenticated": false,
+      "order_action": false
+    },
+    {
+      "environment": "demo_public",
+      "method": "GET",
+      "path": "/fapi/v1/exchangeInfo",
+      "params": {},
+      "http_status": 200,
+      "content_type": "application/json",
+      "body_kind": "json",
+      "body_bytes": 907399,
+      "sample_fields": [
+        "serverTime",
+        "symbols",
+        "timezone"
+      ],
+      "sample": {
+        "timezone": "UTC",
+        "serverTime": 1798419661733,
+        "symbols": [
+          {
+            "symbol": "BTCUSDT",
+            "status": "TRADING",
+            "filters": [
+              {
+                "filterType": "PRICE_FILTER",
+                "tickSize": "0.10",
+                "maxPrice": "809484",
+                "minPrice": "261.10"
+              },
+              {
+                "filterType": "LOT_SIZE",
+                "minQty": "0.0001",
+                "stepSize": "0.0001",
+                "maxQty": "1000"
+              },
+              {
+                "maxQty": "120",
+                "stepSize": "0.0001",
+                "filterType": "MARKET_LOT_SIZE",
+                "minQty": "0.0001"
+              },
+              {
+                "filterType": "MIN_NOTIONAL",
+                "notional": "50"
+              }
+            ]
+          },
+          {
+            "symbol": "ETHUSDT",
+            "status": "TRADING",
+            "filters": [
+              {
+                "filterType": "PRICE_FILTER",
+                "minPrice": "39.86",
+                "maxPrice": "306177",
+                "tickSize": "0.01"
+              },
+              {
+                "maxQty": "10000",
+                "stepSize": "0.001",
+                "filterType": "LOT_SIZE",
+                "minQty": "0.001"
+              },
+              {
+                "stepSize": "0.001",
+                "filterType": "MARKET_LOT_SIZE",
+                "maxQty": "10000",
+                "minQty": "0.001"
+              },
+              {
+                "filterType": "MIN_NOTIONAL",
+                "notional": "20"
+              }
+            ]
+          },
+          {
+            "symbol": "SOLUSDT",
+            "status": "TRADING",
+            "filters": [
+              {
+                "maxPrice": "6857",
+                "filterType": "PRICE_FILTER",
+                "minPrice": "0.4200",
+                "tickSize": "0.0100"
+              },
+              {
+                "filterType": "LOT_SIZE",
+                "minQty": "0.01",
+                "maxQty": "1000000",
+                "stepSize": "0.01"
+              },
+              {
+                "maxQty": "6000",
+                "filterType": "MARKET_LOT_SIZE",
+                "minQty": "0.01",
+                "stepSize": "0.01"
+              },
+              {
+                "notional": "5",
+                "filterType": "MIN_NOTIONAL"
+              }
+            ]
+          }
+        ]
+      },
+      "retrieved_at": "2026-12-30T02:25:44.157678+00:00",
+      "requested_at": "2026-12-30T02:25:43.068705+00:00",
+      "elapsed_ms": 1089.0,
+      "authenticated": false,
+      "order_action": false
+    },
+    {
+      "environment": "demo_public",
+      "method": "GET",
+      "path": "/fapi/v2/ticker/price",
+      "params": {
+        "symbol": "BTCUSDT"
+      },
+      "http_status": 200,
+      "content_type": "application/json",
+      "body_kind": "json",
+      "body_bytes": 60,
+      "sample_fields": [
+        "price",
+        "symbol",
+        "time"
+      ],
+      "sample": {
+        "symbol": "BTCUSDT",
+        "price": "48312.40",
+        "time": 1798597544569
+      },
+      "retrieved_at": "2026-12-30T02:25:44.744070+00:00",
+      "requested_at": "2026-12-30T02:25:44.178235+00:00",
+      "elapsed_ms": 565.85,
+      "authenticated": false,
+      "order_action": false
+    },
+    {
+      "environment": "demo_public",
+      "method": "GET",
+      "path": "/fapi/v1/premiumIndex",
+      "params": {
+        "symbol": "BTCUSDT"
+      },
+      "http_status": 200,
+      "content_type": "application/json",
+      "body_kind": "json",
+      "body_bytes": 231,
+      "sample_fields": [
+        "estimatedSettlePrice",
+        "indexPrice",
+        "interestRate",
+        "lastFundingRate",
+        "markPrice",
+        "nextFundingTime",
+        "symbol",
+        "time"
+      ],
+      "sample": {
+        "symbol": "BTCUSDT",
+        "markPrice": "48312.40000000",
+        "indexPrice": "48323.34630435",
+        "estimatedSettlePrice": "48215.17373294",
+        "lastFundingRate": "0.00007276",
+        "interestRate": "0.00010000",
+        "nextFundingTime": 1798617600000,
+        "time": 1798597545000
+      },
+      "retrieved_at": "2026-12-30T02:25:45.327767+00:00",
+      "requested_at": "2026-12-30T02:25:44.744202+00:00",
+      "elapsed_ms": 583.58,
+      "authenticated": false,
+      "order_action": false
+    },
+    {
+      "environment": "demo_public",
+      "method": "GET",
+      "path": "/fapi/v1/fundingRate",
+      "params": {
+        "symbol": "BTCUSDT",
+        "limit": 1
+      },
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "body_kind": "json",
+      "body_bytes": 127,
+      "sample_fields": [
+        "fundingRate",
+        "fundingTime",
+        "markPrice",
+        "rateType",
+        "symbol"
+      ],
+      "sample": [
+        {
+          "symbol": "BTCUSDT",
+          "fundingTime": 1798588800000,
+          "fundingRate": "0.00010000",
+          "markPrice": "48053.60000000",
+          "rateType": "Regular"
+        }
+      ],
+      "retrieved_at": "2026-12-30T02:25:45.887971+00:00",
+      "requested_at": "2026-12-30T02:25:45.327929+00:00",
+      "elapsed_ms": 560.07,
+      "authenticated": false,
+      "order_action": false
+    },
+    {
+      "environment": "demo_public",
+      "method": "GET",
+      "path": "/fapi/v2/ticker/price",
+      "params": {
+        "symbol": "ETHUSDT"
+      },
+      "http_status": 200,
+      "content_type": "application/json",
+      "body_kind": "json",
+      "body_bytes": 59,
+      "sample_fields": [
+        "price",
+        "symbol",
+        "time"
+      ],
+      "sample": {
+        "symbol": "ETHUSDT",
+        "price": "1543.22",
+        "time": 1798597526935
+      },
+      "retrieved_at": "2026-12-30T02:25:46.457513+00:00",
+      "requested_at": "2026-12-30T02:25:45.888232+00:00",
+      "elapsed_ms": 569.29,
+      "authenticated": false,
+      "order_action": false
+    },
+    {
+      "environment": "demo_public",
+      "method": "GET",
+      "path": "/fapi/v1/premiumIndex",
+      "params": {
+        "symbol": "ETHUSDT"
+      },
+      "http_status": 200,
+      "content_type": "application/json",
+      "body_kind": "json",
+      "body_bytes": 228,
+      "sample_fields": [
+        "estimatedSettlePrice",
+        "indexPrice",
+        "interestRate",
+        "lastFundingRate",
+        "markPrice",
+        "nextFundingTime",
+        "symbol",
+        "time"
+      ],
+      "sample": {
+        "symbol": "ETHUSDT",
+        "markPrice": "1543.45612051",
+        "indexPrice": "1546.10279070",
+        "estimatedSettlePrice": "1542.13158603",
+        "lastFundingRate": "0.00007816",
+        "interestRate": "0.00010000",
+        "nextFundingTime": 1798617600000,
+        "time": 1798597546000
+      },
+      "retrieved_at": "2026-12-30T02:25:47.038184+00:00",
+      "requested_at": "2026-12-30T02:25:46.457667+00:00",
+      "elapsed_ms": 580.55,
+      "authenticated": false,
+      "order_action": false
+    },
+    {
+      "environment": "demo_public",
+      "method": "GET",
+      "path": "/fapi/v1/fundingRate",
+      "params": {
+        "symbol": "ETHUSDT",
+        "limit": 1
+      },
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "body_kind": "json",
+      "body_bytes": 126,
+      "sample_fields": [
+        "fundingRate",
+        "fundingTime",
+        "markPrice",
+        "rateType",
+        "symbol"
+      ],
+      "sample": [
+        {
+          "symbol": "ETHUSDT",
+          "fundingTime": 1798588800000,
+          "fundingRate": "0.00010000",
+          "markPrice": "1537.64000000",
+          "rateType": "Regular"
+        }
+      ],
+      "retrieved_at": "2026-12-30T02:25:47.590889+00:00",
+      "requested_at": "2026-12-30T02:25:47.038451+00:00",
+      "elapsed_ms": 552.46,
+      "authenticated": false,
+      "order_action": false
+    },
+    {
+      "environment": "demo_public",
+      "method": "GET",
+      "path": "/fapi/v2/ticker/price",
+      "params": {
+        "symbol": "SOLUSDT"
+      },
+      "http_status": 200,
+      "content_type": "application/json",
+      "body_kind": "json",
+      "body_bytes": 59,
+      "sample_fields": [
+        "price",
+        "symbol",
+        "time"
+      ],
+      "sample": {
+        "symbol": "SOLUSDT",
+        "price": "59.5100",
+        "time": 1798597547001
+      },
+      "retrieved_at": "2026-12-30T02:25:48.143808+00:00",
+      "requested_at": "2026-12-30T02:25:47.591165+00:00",
+      "elapsed_ms": 552.69,
+      "authenticated": false,
+      "order_action": false
+    },
+    {
+      "environment": "demo_public",
+      "method": "GET",
+      "path": "/fapi/v1/premiumIndex",
+      "params": {
+        "symbol": "SOLUSDT"
+      },
+      "http_status": 200,
+      "content_type": "application/json",
+      "body_kind": "json",
+      "body_bytes": 223,
+      "sample_fields": [
+        "estimatedSettlePrice",
+        "indexPrice",
+        "interestRate",
+        "lastFundingRate",
+        "markPrice",
+        "nextFundingTime",
+        "symbol",
+        "time"
+      ],
+      "sample": {
+        "symbol": "SOLUSDT",
+        "markPrice": "59.51000000",
+        "indexPrice": "59.54289828",
+        "estimatedSettlePrice": "59.42045737",
+        "lastFundingRate": "-0.00016821",
+        "interestRate": "0.00010000",
+        "nextFundingTime": 1798617600000,
+        "time": 1798597548000
+      },
+      "retrieved_at": "2026-12-30T02:25:48.718594+00:00",
+      "requested_at": "2026-12-30T02:25:48.144328+00:00",
+      "elapsed_ms": 574.29,
+      "authenticated": false,
+      "order_action": false
+    },
+    {
+      "environment": "demo_public",
+      "method": "GET",
+      "path": "/fapi/v1/fundingRate",
+      "params": {
+        "symbol": "SOLUSDT",
+        "limit": 1
+      },
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "body_kind": "json",
+      "body_bytes": 124,
+      "sample_fields": [
+        "fundingRate",
+        "fundingTime",
+        "markPrice",
+        "rateType",
+        "symbol"
+      ],
+      "sample": [
+        {
+          "symbol": "SOLUSDT",
+          "fundingTime": 1798588800000,
+          "fundingRate": "0.00010000",
+          "markPrice": "59.34000000",
+          "rateType": "Regular"
+        }
+      ],
+      "retrieved_at": "2026-12-30T02:25:49.276531+00:00",
+      "requested_at": "2026-12-30T02:25:48.718863+00:00",
+      "elapsed_ms": 557.7,
+      "authenticated": false,
+      "order_action": false
+    },
+    {
+      "environment": "live_public",
+      "method": "GET",
+      "path": "/fapi/v2/ticker/price",
+      "params": {
+        "symbol": "BTCUSDT"
+      },
+      "http_status": 200,
+      "content_type": "application/json",
+      "body_kind": "json",
+      "body_bytes": 60,
+      "sample_fields": [
+        "price",
+        "symbol",
+        "time"
+      ],
+      "sample": {
+        "symbol": "BTCUSDT",
+        "price": "48308.40",
+        "time": 1798597549643
+      },
+      "retrieved_at": "2026-12-30T02:25:49.812267+00:00",
+      "requested_at": "2026-12-30T02:25:49.276824+00:00",
+      "elapsed_ms": 535.45,
+      "authenticated": false,
+      "order_action": false
+    },
+    {
+      "environment": "live_public",
+      "method": "GET",
+      "path": "/fapi/v1/premiumIndex",
+      "params": {
+        "symbol": "BTCUSDT"
+      },
+      "http_status": 200,
+      "content_type": "application/json",
+      "body_kind": "json",
+      "body_bytes": 231,
+      "sample_fields": [
+        "estimatedSettlePrice",
+        "indexPrice",
+        "interestRate",
+        "lastFundingRate",
+        "markPrice",
+        "nextFundingTime",
+        "symbol",
+        "time"
+      ],
+      "sample": {
+        "symbol": "BTCUSDT",
+        "markPrice": "48308.40000000",
+        "indexPrice": "48324.57391304",
+        "estimatedSettlePrice": "48215.35245230",
+        "lastFundingRate": "0.00003801",
+        "interestRate": "0.00010000",
+        "nextFundingTime": 1798617600000,
+        "time": 1798597550000
+      },
+      "retrieved_at": "2026-12-30T02:25:50.363032+00:00",
+      "requested_at": "2026-12-30T02:25:49.812373+00:00",
+      "elapsed_ms": 550.67,
+      "authenticated": false,
+      "order_action": false
+    },
+    {
+      "environment": "live_public",
+      "method": "GET",
+      "path": "/fapi/v1/fundingRate",
+      "params": {
+        "symbol": "BTCUSDT",
+        "limit": 1
+      },
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "body_kind": "json",
+      "body_bytes": 127,
+      "sample_fields": [
+        "fundingRate",
+        "fundingTime",
+        "markPrice",
+        "rateType",
+        "symbol"
+      ],
+      "sample": [
+        {
+          "symbol": "BTCUSDT",
+          "fundingTime": 1798588800002,
+          "fundingRate": "0.00006086",
+          "markPrice": "48052.40000000",
+          "rateType": "Regular"
+        }
+      ],
+      "retrieved_at": "2026-12-30T02:25:50.953831+00:00",
+      "requested_at": "2026-12-30T02:25:50.363139+00:00",
+      "elapsed_ms": 590.7,
+      "authenticated": false,
+      "order_action": false
+    },
+    {
+      "environment": "live_public",
+      "method": "GET",
+      "path": "/fapi/v2/ticker/price",
+      "params": {
+        "symbol": "ETHUSDT"
+      },
+      "http_status": 200,
+      "content_type": "application/json",
+      "body_kind": "json",
+      "body_bytes": 59,
+      "sample_fields": [
+        "price",
+        "symbol",
+        "time"
+      ],
+      "sample": {
+        "symbol": "ETHUSDT",
+        "price": "1545.53",
+        "time": 1798597551466
+      },
+      "retrieved_at": "2026-12-30T02:25:51.560624+00:00",
+      "requested_at": "2026-12-30T02:25:50.953964+00:00",
+      "elapsed_ms": 606.69,
+      "authenticated": false,
+      "order_action": false
+    },
+    {
+      "environment": "live_public",
+      "method": "GET",
+      "path": "/fapi/v1/premiumIndex",
+      "params": {
+        "symbol": "ETHUSDT"
+      },
+      "http_status": 200,
+      "content_type": "application/json",
+      "body_kind": "json",
+      "body_bytes": 229,
+      "sample_fields": [
+        "estimatedSettlePrice",
+        "indexPrice",
+        "interestRate",
+        "lastFundingRate",
+        "markPrice",
+        "nextFundingTime",
+        "symbol",
+        "time"
+      ],
+      "sample": {
+        "symbol": "ETHUSDT",
+        "markPrice": "1545.61776744",
+        "indexPrice": "1546.09627907",
+        "estimatedSettlePrice": "1542.14625566",
+        "lastFundingRate": "-0.00004657",
+        "interestRate": "0.00010000",
+        "nextFundingTime": 1798617600000,
+        "time": 1798597551000
+      },
+      "retrieved_at": "2026-12-30T02:25:52.004768+00:00",
+      "requested_at": "2026-12-30T02:25:51.560896+00:00",
+      "elapsed_ms": 443.89,
+      "authenticated": false,
+      "order_action": false
+    },
+    {
+      "environment": "live_public",
+      "method": "GET",
+      "path": "/fapi/v1/fundingRate",
+      "params": {
+        "symbol": "ETHUSDT",
+        "limit": 1
+      },
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "body_kind": "json",
+      "body_bytes": 127,
+      "sample_fields": [
+        "fundingRate",
+        "fundingTime",
+        "markPrice",
+        "rateType",
+        "symbol"
+      ],
+      "sample": [
+        {
+          "symbol": "ETHUSDT",
+          "fundingTime": 1798588800002,
+          "fundingRate": "-0.00005326",
+          "markPrice": "1537.25016279",
+          "rateType": "Regular"
+        }
+      ],
+      "retrieved_at": "2026-12-30T02:25:52.413214+00:00",
+      "requested_at": "2026-12-30T02:25:52.004987+00:00",
+      "elapsed_ms": 408.24,
+      "authenticated": false,
+      "order_action": false
+    },
+    {
+      "environment": "live_public",
+      "method": "GET",
+      "path": "/fapi/v2/ticker/price",
+      "params": {
+        "symbol": "SOLUSDT"
+      },
+      "http_status": 200,
+      "content_type": "application/json",
+      "body_kind": "json",
+      "body_bytes": 59,
+      "sample_fields": [
+        "price",
+        "symbol",
+        "time"
+      ],
+      "sample": {
+        "symbol": "SOLUSDT",
+        "price": "59.5200",
+        "time": 1798597552546
+      },
+      "retrieved_at": "2026-12-30T02:25:52.856132+00:00",
+      "requested_at": "2026-12-30T02:25:52.413331+00:00",
+      "elapsed_ms": 442.82,
+      "authenticated": false,
+      "order_action": false
+    },
+    {
+      "environment": "live_public",
+      "method": "GET",
+      "path": "/fapi/v1/premiumIndex",
+      "params": {
+        "symbol": "SOLUSDT"
+      },
+      "http_status": 200,
+      "content_type": "application/json",
+      "body_kind": "json",
+      "body_bytes": 222,
+      "sample_fields": [
+        "estimatedSettlePrice",
+        "indexPrice",
+        "interestRate",
+        "lastFundingRate",
+        "markPrice",
+        "nextFundingTime",
+        "symbol",
+        "time"
+      ],
+      "sample": {
+        "symbol": "SOLUSDT",
+        "markPrice": "59.52160581",
+        "indexPrice": "59.54723107",
+        "estimatedSettlePrice": "59.42313267",
+        "lastFundingRate": "0.00010000",
+        "interestRate": "0.00010000",
+        "nextFundingTime": 1798617600000,
+        "time": 1798597553000
+      },
+      "retrieved_at": "2026-12-30T02:25:53.277982+00:00",
+      "requested_at": "2026-12-30T02:25:52.856319+00:00",
+      "elapsed_ms": 421.7,
+      "authenticated": false,
+      "order_action": false
+    },
+    {
+      "environment": "live_public",
+      "method": "GET",
+      "path": "/fapi/v1/fundingRate",
+      "params": {
+        "symbol": "SOLUSDT",
+        "limit": 1
+      },
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "body_kind": "json",
+      "body_bytes": 124,
+      "sample_fields": [
+        "fundingRate",
+        "fundingTime",
+        "markPrice",
+        "rateType",
+        "symbol"
+      ],
+      "sample": [
+        {
+          "symbol": "SOLUSDT",
+          "fundingTime": 1798588800002,
+          "fundingRate": "0.00006690",
+          "markPrice": "59.34000000",
+          "rateType": "Regular"
+        }
+      ],
+      "retrieved_at": "2026-12-30T02:25:53.736799+00:00",
+      "requested_at": "2026-12-30T02:25:53.278280+00:00",
+      "elapsed_ms": 458.53,
+      "authenticated": false,
+      "order_action": false
+    },
+    {
+      "environment": "live_public",
+      "method": "GET",
+      "path": "/fapi/v1/exchangeInfo",
+      "params": {},
+      "http_status": 200,
+      "content_type": "application/json",
+      "body_kind": "json",
+      "body_bytes": 1223003,
+      "sample_fields": [
+        "serverTime",
+        "symbols",
+        "timezone"
+      ],
+      "sample": {
+        "timezone": "UTC",
+        "serverTime": 1798593929132,
+        "symbols": [
+          {
+            "symbol": "BTCUSDT",
+            "status": "TRADING",
+            "filters": [
+              {
+                "minPrice": "556.80",
+                "tickSize": "0.10",
+                "maxPrice": "4529764",
+                "filterType": "PRICE_FILTER"
+              },
+              {
+                "maxQty": "1000",
+                "minQty": "0.001",
+                "filterType": "LOT_SIZE",
+                "stepSize": "0.001"
+              },
+              {
+                "minQty": "0.001",
+                "stepSize": "0.001",
+                "filterType": "MARKET_LOT_SIZE",
+                "maxQty": "120"
+              },
+              {
+                "filterType": "MIN_NOTIONAL",
+                "notional": "50"
+              }
+            ]
+          },
+          {
+            "symbol": "ETHUSDT",
+            "status": "TRADING",
+            "filters": [
+              {
+                "minPrice": "39.86",
+                "filterType": "PRICE_FILTER",
+                "maxPrice": "306177",
+                "tickSize": "0.01"
+              },
+              {
+                "maxQty": "10000",
+                "minQty": "0.001",
+                "filterType": "LOT_SIZE",
+                "stepSize": "0.001"
+              },
+              {
+                "filterType": "MARKET_LOT_SIZE",
+                "maxQty": "2000",
+                "stepSize": "0.001",
+                "minQty": "0.001"
+              },
+              {
+                "filterType": "MIN_NOTIONAL",
+                "notional": "20"
+              }
+            ]
+          },
+          {
+            "symbol": "SOLUSDT",
+            "status": "TRADING",
+            "filters": [
+              {
+                "minPrice": "0.4200",
+                "maxPrice": "6857",
+                "filterType": "PRICE_FILTER",
+                "tickSize": "0.0100"
+              },
+              {
+                "maxQty": "1000000",
+                "stepSize": "0.01",
+                "minQty": "0.01",
+                "filterType": "LOT_SIZE"
+              },
+              {
+                "minQty": "0.01",
+                "stepSize": "0.01",
+                "maxQty": "80000",
+                "filterType": "MARKET_LOT_SIZE"
+              },
+              {
+                "filterType": "MIN_NOTIONAL",
+                "notional": "5"
+              }
+            ]
+          }
+        ]
+      },
+      "retrieved_at": "2026-12-30T02:25:55.007780+00:00",
+      "requested_at": "2026-12-30T02:25:53.736909+00:00",
+      "elapsed_ms": 1270.89,
+      "authenticated": false,
+      "order_action": false
+    }
+  ]
+}

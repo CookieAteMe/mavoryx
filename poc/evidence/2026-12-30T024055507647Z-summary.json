@@ -1,0 +1,10 @@
+{
+  "status": "complete",
+  "credentialed": false,
+  "orders_submitted": false,
+  "market_records": 10,
+  "news_records": 15,
+  "news_feed_sha256": "cff122c6765982bb326dfa98fbb7a9cb2a5ed98b7d18d1650ff6d31615fd2c12",
+  "news_error": null,
+  "output": "poc/evidence/2026-12-30T024055507647Z-public-snapshot.jsonl"
+}

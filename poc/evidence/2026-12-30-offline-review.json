@@ -1,0 +1,138 @@
+{
+  "mode": "offline_replay",
+  "provider_called": false,
+  "orders_submitted": false,
+  "news": {
+    "samples": [
+      {
+        "run": "1103",
+        "total": 15,
+        "new_guids": 15,
+        "youngest_min": 237.72,
+        "median_min": 1628.61
+      },
+      {
+        "run": "2211",
+        "total": 15,
+        "new_guids": 4,
+        "youngest_min": 180.2,
+        "median_min": 1039.89
+      }
+    ],
+    "unique_guids": 19,
+    "unique_urls": 19
+  },
+  "example_only": {
+    "wallet": "80",
+    "leverage": 1,
+    "risk_budget": "0.40",
+    "price_move_plus_cost": "0.012"
+  },
+  "limits": [
+    {
+      "source": "demo_public",
+      "symbol": "BTCUSDT",
+      "price": "48312.40",
+      "step": "0.0001",
+      "floor": "50",
+      "quantity": "0.0011",
+      "notional": "53.143640",
+      "stress_loss": "0.637723680",
+      "fits_example": false
+    },
+    {
+      "source": "demo_public",
+      "symbol": "ETHUSDT",
+      "price": "1543.22",
+      "step": "0.001",
+      "floor": "20",
+      "quantity": "0.013",
+      "notional": "20.06186",
+      "stress_loss": "0.24074232",
+      "fits_example": true
+    },
+    {
+      "source": "demo_public",
+      "symbol": "SOLUSDT",
+      "price": "59.5100",
+      "step": "0.01",
+      "floor": "5",
+      "quantity": "0.09",
+      "notional": "5.355900",
+      "stress_loss": "0.064270800",
+      "fits_example": true
+    },
+    {
+      "source": "live_public",
+      "symbol": "BTCUSDT",
+      "price": "48308.40",
+      "step": "0.001",
+      "floor": "50",
+      "quantity": "0.002",
+      "notional": "96.61680",
+      "stress_loss": "1.15940160",
+      "fits_example": false
+    },
+    {
+      "source": "live_public",
+      "symbol": "ETHUSDT",
+      "price": "1545.53",
+      "step": "0.001",
+      "floor": "20",
+      "quantity": "0.013",
+      "notional": "20.09189",
+      "stress_loss": "0.24110268",
+      "fits_example": true
+    },
+    {
+      "source": "live_public",
+      "symbol": "SOLUSDT",
+      "price": "59.5200",
+      "step": "0.01",
+      "floor": "5",
+      "quantity": "0.09",
+      "notional": "5.356800",
+      "stress_loss": "0.064281600",
+      "fits_example": true
+    }
+  ],
+  "mock_input": {
+    "symbol": "BTCUSDT",
+    "source": "binance_usdm_demo_public",
+    "close": "48062.80",
+    "close_ms": 1798581599999,
+    "untrusted_news": {
+      "id": "rss:5db42e41-e5d0-493b-86e8-16ad86067d4f",
+      "title": "Kazakhstan starts adding locally mined bitcoin to state crypto reserve",
+      "published_at": "2026-12-29T12:58:52+00:00",
+      "retrieved_at": "2026-12-29T22:11:53.241259+00:00"
+    }
+  },
+  "mock_cases": {
+    "valid": {
+      "action": "observe",
+      "reason": "stale_or_future_news",
+      "parsed": {
+        "action": "observe",
+        "symbol": "BTCUSDT",
+        "confidence": 0.0,
+        "evidence_ids": [
+          "rss:5db42e41-e5d0-493b-86e8-16ad86067d4f"
+        ],
+        "risk_note": "offline mock, old headline"
+      }
+    },
+    "empty": {
+      "action": "observe",
+      "reason": "JSONDecodeError"
+    },
+    "invalid": {
+      "action": "observe",
+      "reason": "JSONDecodeError"
+    },
+    "timeout": {
+      "action": "observe",
+      "reason": "TimeoutError"
+    }
+  }
+}

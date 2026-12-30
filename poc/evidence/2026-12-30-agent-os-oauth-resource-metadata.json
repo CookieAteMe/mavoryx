@@ -1,0 +1,15 @@
+{
+  "retrieved_at": "2026-12-30T02:04:30Z",
+  "endpoint": "https://agent.binance.com/.well-known/oauth-protected-resource/gateway-mcp",
+  "method": "GET",
+  "authenticated": false,
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "response": {
+    "resource": "https://agent.binance.com/mcp/agentic",
+    "authorization_servers": [
+      "https://agent.binance.com"
+    ]
+  },
+  "account_or_trading_action": false
+}

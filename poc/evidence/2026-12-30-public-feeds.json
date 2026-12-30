@@ -1,0 +1,93 @@
+[
+  {
+    "source": "btc_core",
+    "url": "https://bitcoincore.org/en/rss.xml",
+    "authenticated": false,
+    "observed_at": "2026-12-30T02:23:21.307293+00:00",
+    "http_status": 200,
+    "content_type": "text/xml",
+    "root": "rss",
+    "count": 125,
+    "published_fields": 125,
+    "first_date": "Fri, 20 Nov 2026 00:00:00 -0500",
+    "received_at": "2026-12-30T02:23:23.776775+00:00"
+  },
+  {
+    "source": "ethereum",
+    "url": "https://blog.ethereum.org/en/feed.xml",
+    "authenticated": false,
+    "observed_at": "2026-12-30T02:23:23.776886+00:00",
+    "http_status": 200,
+    "content_type": "application/xml",
+    "root": "rss",
+    "count": 655,
+    "published_fields": 655,
+    "first_date": "Tue, 29 Dec 2026 00:00:00 GMT",
+    "received_at": "2026-12-30T02:23:24.640672+00:00"
+  },
+  {
+    "source": "solana_status",
+    "url": "https://status.solana.com/history.rss",
+    "authenticated": false,
+    "observed_at": "2026-12-30T02:23:24.640768+00:00",
+    "http_status": 200,
+    "content_type": "application/rss+xml; charset=utf-8",
+    "root": "rss",
+    "count": 25,
+    "published_fields": 25,
+    "first_date": "Tue, 06 Feb 2024 15:09:24 +0000",
+    "received_at": "2026-12-30T02:23:25.079079+00:00"
+  },
+  {
+    "source": "coindesk",
+    "url": "https://www.coindesk.com/arc/outboundfeeds/rss/",
+    "authenticated": false,
+    "observed_at": "2026-12-30T02:23:25.079160+00:00",
+    "http_status": 200,
+    "content_type": "application/xml",
+    "root": "rss",
+    "count": 15,
+    "published_fields": 15,
+    "first_date": "Tue, 29 Dec 2026 19:11:41 +0000",
+    "received_at": "2026-12-30T02:23:25.614722+00:00"
+  },
+  {
+    "source": "cointelegraph",
+    "url": "https://cointelegraph.com/rss",
+    "authenticated": false,
+    "observed_at": "2026-12-30T02:23:25.615844+00:00",
+    "http_status": 200,
+    "content_type": "application/xml; charset=utf-8",
+    "root": "rss",
+    "count": 30,
+    "published_fields": 30,
+    "first_date": "Wed, 30 Dec 2026 01:54:18 +0000",
+    "received_at": "2026-12-30T02:23:26.120290+00:00"
+  },
+  {
+    "source": "the_block",
+    "url": "https://www.theblock.co/rss.xml",
+    "authenticated": false,
+    "observed_at": "2026-12-30T02:23:26.120379+00:00",
+    "http_status": 200,
+    "content_type": "text/xml; charset=UTF-8",
+    "root": "rss",
+    "count": 20,
+    "published_fields": 20,
+    "first_date": "Wed, 30 Dec 2026 01:07:39 +0000",
+    "received_at": "2026-12-30T02:23:26.624172+00:00"
+  },
+  {
+    "source": "fed",
+    "url": "https://www.federalreserve.gov/feeds/press_all.xml",
+    "authenticated": false,
+    "observed_at": "2026-12-30T02:23:26.624264+00:00",
+    "http_status": 200,
+    "content_type": "text/xml",
+    "root": "rss",
+    "count": 20,
+    "published_fields": 20,
+    "first_date": "Tue, 29 Dec 2026 19:00:00 GMT",
+    "received_at": "2026-12-30T02:23:27.037746+00:00"
+  }
+]
