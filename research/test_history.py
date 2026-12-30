@@ -77,5 +77,49 @@ class HistoryContractTests(unittest.TestCase):
                     history.read('BTCUSDT', 'klines', '2026-11', data=Path(tmp))
 
 
+
+class ArchiveRepairTests(unittest.TestCase):
+    """Exercise the monthly and daily ZIP path together without network access."""
+
+    def test_only_verified_full_days_may_repair_a_month(self):
+        # Smallest possible UTC calendar month. Use a synthetic, unlocked period.
+        month = '2023-02'
+        start = int(history.month(month).timestamp() * 1000)
+        symbol, kind = 'ETHUSDT', 'markPriceKlines'
+        monthly = history.relative(symbol, kind, month)
+        daily = 'daily/' + history.daily(symbol, kind, month + '-02')
+
+        def row(index):
+            ms = start + index * history.BAR
+            return f'{ms},100,101,99,100,0,{ms + history.BAR - 1},0,0,0,0,0'
+
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+
+            def write_archive(rel, rows):
+                path = folder / 'raw' / rel
+                path.parent.mkdir(parents=True, exist_ok=True)
+                content = history.HEADER + '\n' + '\n'.join(rows) + '\n'
+                body = zipped(path.stem + '.csv', content)
+                path.write_bytes(body)
+                checksum = hashlib.sha256(body).hexdigest()
+                path.with_suffix('.zip.CHECKSUM').write_text(f'{checksum}  {path.name}\n')
+
+            rows = [row(i) for i in range(28 * 96)]
+            write_archive(monthly, rows[:96] + rows[192:])
+            with self.assertRaises(FileNotFoundError):
+                history.read(symbol, kind, month, data=folder)
+            write_archive(daily, rows[96:192])
+            restored, source = history.read(symbol, kind, month, data=folder)
+            self.assertEqual([','.join(r) for r in restored], rows)
+            self.assertEqual([f['path'] for f in source['supplements']], [daily])
+            write_archive(monthly, rows[:97] + rows[192:])
+            with self.assertRaises(ValueError):
+                history.read(symbol, kind, month, data=folder)
+            write_archive(monthly, [*rows, rows[0]])
+            with self.assertRaisesRegex(ValueError, 'duplicate'):
+                history.read(symbol, kind, month, data=folder)
+
+
 if __name__ == '__main__':
     unittest.main()

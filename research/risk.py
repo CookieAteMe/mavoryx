@@ -1,6 +1,7 @@
 """Pure, simulation-only sizing. Nothing here can place orders or fetch account data."""
 from dataclasses import dataclass
-from decimal import Decimal as D, ROUND_DOWN
+from decimal import Decimal as D, ROUND_DOWN, ROUND_HALF_UP
+from hashlib import sha256
 import json
 
 from research.history import ROOT, SYMBOLS
@@ -27,8 +28,14 @@ class Rule:
     floor: D
 
 
+SNAPSHOT_SHA256 = '7a7311456a549c86cfef077a7572165f1834210b2410dda01b1790e0e53dcd71'
+
+
 def rules(path=SNAPSHOT):
-    [record] = [x for x in json.loads(path.read_bytes())['results']
+    raw = path.read_bytes()
+    if path == SNAPSHOT and sha256(raw).hexdigest() != SNAPSHOT_SHA256:
+        raise ValueError('public rules changed since protocol freeze')
+    [record] = [x for x in json.loads(raw)['results']
                 if x['environment'] == 'live_public' and x['path'] == '/fapi/v1/exchangeInfo'
                 and x['http_status'] == 200 and x['authenticated'] is False]
     result = {}
@@ -37,13 +44,19 @@ def rules(path=SNAPSHOT):
         if entry['status'] != 'TRADING' or pair in result:
             raise ValueError('invalid market snapshot')
         by_type = {x['filterType']: x for x in entry['filters']}
+        if len(by_type) != len(entry['filters']):
+            raise ValueError('duplicate market filter')
         p, lot, market = (by_type[k] for k in ('PRICE_FILTER', 'LOT_SIZE', 'MARKET_LOT_SIZE'))
         if D(lot['stepSize']) != D(market['stepSize']):
             raise ValueError('review divergent quantity steps')
-        result[pair] = Rule(D(p['tickSize']), D(p['minPrice']), D(p['maxPrice']),
-                            D(lot['stepSize']), max(D(x['minQty']) for x in (lot, market)),
-                            min(D(x['maxQty']) for x in (lot, market)),
-                            D(by_type['MIN_NOTIONAL']['notional']))
+        rule = Rule(D(p['tickSize']), D(p['minPrice']), D(p['maxPrice']),
+                    D(lot['stepSize']), max(D(x['minQty']) for x in (lot, market)),
+                    min(D(x['maxQty']) for x in (lot, market)),
+                    D(by_type['MIN_NOTIONAL']['notional']))
+        if (not all(v.is_finite() and v > 0 for v in vars(rule).values())
+                or rule.minimum > rule.maximum or rule.price_min > rule.price_max):
+            raise ValueError('invalid rule bounds')
+        result[pair] = rule
     if set(result) != set(PAIRS.values()):
         raise ValueError('incomplete market snapshot')
     return result
@@ -55,6 +68,14 @@ class Decision:
     quantity: D = D(0)
     stake: D = D(0)
     estimated_loss: D = D(0)
+
+
+def snap_price(price, tick):
+    """Nearest legal price tick under a frozen exchange-rule scenario."""
+    px, step = D(str(price)), D(str(tick))
+    if not px.is_finite() or px <= 0 or not step.is_finite() or step <= 0:
+        raise ValueError('invalid price or tick')
+    return (px / step).to_integral_value(rounding=ROUND_HALF_UP) * step
 
 
 def assess(pair, side, price, free, losses, streak, positions, leverage, fee, markets,
@@ -76,6 +97,8 @@ def assess(pair, side, price, free, losses, streak, positions, leverage, fee, ma
             return Decision('daily_brake')
         if not rule.price_min <= px <= rule.price_max or not rule.tick > 0:
             return Decision('price_range')
+        if px % rule.tick:
+            return Decision('off_price_tick')
         loss_fraction = STOP + friction * D('2.02') + CARRY + rule.tick / px
         budget = min(STAKE, cash * D('0.95'), RISK / loss_fraction)
         if budget < rule.floor:
@@ -94,6 +117,8 @@ def assess(pair, side, price, free, losses, streak, positions, leverage, fee, ma
         risk = notional * loss_fraction
         if not rule.minimum <= qty <= rule.maximum or notional < rule.floor:
             return Decision('below_min_or_over_max')
+        if notional < lower:
+            return Decision('framework_minimum')
         if risk > RISK or notional > budget:
             return Decision('budget')
         return Decision('allow', qty, notional, risk)

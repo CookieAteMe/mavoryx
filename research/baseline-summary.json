@@ -1,0 +1,252 @@
+{
+  "archives_sha256": "afe5b8103b7bb0e25f99c5699c64e31d443bdc7f1c571a7ebbe02ef2523f1741",
+  "bars_per_pair": 49536,
+  "ccxt": "4.6.0",
+  "daily_loss_budget_usdt": 1.2,
+  "dry_run": true,
+  "engine": "2026.11",
+  "force_entry_enable": false,
+  "ledgers_sha256": {
+    "Delayed-decisions.jsonl": "86ef74025f2461a86d61d1e53e3064d61269164a282d5cc21de67b0f6e71b20d",
+    "Delayed-trades.jsonl": "ad428791567218f8142ce58db80fa6dd7f5808bba329cfe3f08b53d62b48156a",
+    "Flat-decisions.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Flat-trades.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Trend-decisions.jsonl": "122b537cbedb10d6417b2fb35403e7ddcc532e353ec8a8c2be71b82506eb168e",
+    "Trend-double-decisions.jsonl": "eb2eabc4ac0a6be431f5cb3f0252fc958333b51df179d4110755125932b0cccf",
+    "Trend-double-trades.jsonl": "cc59054c02725cd363801b918e5390f0933c3460a69c66c84ce4aa2112677a7f",
+    "Trend-trades.jsonl": "7b4b81c6d0a0f7d66391d2b850e2d5e628aa2d4c3df7af3a473b45c7e86fafb8"
+  },
+  "leverage": 1,
+  "margin": "isolated",
+  "max_free_fraction": 0.95,
+  "max_notional_usdt": 30.0,
+  "max_open_trades": 1,
+  "max_trade_risk_usdt": 0.4,
+  "mode": "backtest",
+  "model_calls": 0,
+  "orders_submitted": 0,
+  "position_adjustment_enable": false,
+  "price_normalization": {
+    "BTC/USDT:USDT": {
+      "close": {
+        "changed": 0,
+        "max_abs_delta": "0.0"
+      },
+      "high": {
+        "changed": 0,
+        "max_abs_delta": "0.0"
+      },
+      "low": {
+        "changed": 0,
+        "max_abs_delta": "0.0"
+      },
+      "open": {
+        "changed": 0,
+        "max_abs_delta": "0.0"
+      }
+    },
+    "ETH/USDT:USDT": {
+      "close": {
+        "changed": 0,
+        "max_abs_delta": "0.00"
+      },
+      "high": {
+        "changed": 0,
+        "max_abs_delta": "0.0"
+      },
+      "low": {
+        "changed": 0,
+        "max_abs_delta": "0.0"
+      },
+      "open": {
+        "changed": 0,
+        "max_abs_delta": "0.00"
+      }
+    },
+    "SOL/USDT:USDT": {
+      "close": {
+        "changed": 3,
+        "max_abs_delta": "0.003"
+      },
+      "high": {
+        "changed": 68,
+        "max_abs_delta": "0.005"
+      },
+      "low": {
+        "changed": 48,
+        "max_abs_delta": "0.005"
+      },
+      "open": {
+        "changed": 7,
+        "max_abs_delta": "0.004"
+      }
+    }
+  },
+  "results": [
+    {
+      "by_pair": {},
+      "count": 0,
+      "decisions": {},
+      "engine_rejections": 0,
+      "entries_below_30_balance": 0,
+      "exits": {},
+      "fee": 0.001,
+      "final_usdt": 80.0,
+      "friction_usdt": 0.0,
+      "funding_check_usdt": 0.0,
+      "funding_usdt": 0.0,
+      "gross_usdt": 0.0,
+      "group": "Flat",
+      "loss_over_plan": 0,
+      "max_estimated_loss": 0.0,
+      "max_pnl_error": 0.0,
+      "max_stake_usdt": 0.0,
+      "net_usdt": 0.0,
+      "realized_drawdown": 0.0,
+      "sides": {},
+      "win_rate": null,
+      "worst_usdt": null
+    },
+    {
+      "by_pair": {
+        "ETH/USDT:USDT": 652,
+        "SOL/USDT:USDT": 534
+      },
+      "count": 1186,
+      "decisions": {
+        "allow": 1186,
+        "below_notional": 243,
+        "daily_brake": 559,
+        "end_of_sample": 1,
+        "framework_minimum": 7,
+        "intrabar_exit": 44,
+        "portfolio_full": 1869
+      },
+      "engine_rejections": 1869,
+      "entries_below_30_balance": 0,
+      "exits": {
+        "exit_signal": 612,
+        "stop_loss": 574
+      },
+      "fee": 0.001,
+      "final_usdt": 40.82557688,
+      "friction_usdt": 67.58227585,
+      "funding_check_usdt": -0.52567729,
+      "funding_usdt": -0.52567729,
+      "gross_usdt": 28.93353,
+      "group": "Trend",
+      "loss_over_plan": 0,
+      "max_estimated_loss": 0.37891454,
+      "max_pnl_error": 5e-09,
+      "max_stake_usdt": 29.99673,
+      "net_usdt": -39.17442312,
+      "realized_drawdown": 0.55630567,
+      "sides": {
+        "long": 602,
+        "short": 584
+      },
+      "win_rate": 0.245363,
+      "worst_usdt": -0.36759903
+    },
+    {
+      "by_pair": {
+        "ETH/USDT:USDT": 675,
+        "SOL/USDT:USDT": 511
+      },
+      "count": 1186,
+      "decisions": {
+        "allow": 1186,
+        "below_notional": 251,
+        "daily_brake": 547,
+        "end_of_sample": 1,
+        "framework_minimum": 4,
+        "intrabar_exit": 45,
+        "portfolio_full": 1875
+      },
+      "engine_rejections": 1875,
+      "entries_below_30_balance": 0,
+      "exits": {
+        "exit_signal": 610,
+        "force_exit": 1,
+        "stop_loss": 575
+      },
+      "fee": 0.001,
+      "final_usdt": 36.28830884,
+      "friction_usdt": 67.5543773,
+      "funding_check_usdt": -0.54353392,
+      "funding_usdt": -0.54353392,
+      "gross_usdt": 24.38622,
+      "group": "Delayed",
+      "loss_over_plan": 0,
+      "max_estimated_loss": 0.3790374,
+      "max_pnl_error": 5e-09,
+      "max_stake_usdt": 29.9964,
+      "net_usdt": -43.71169116,
+      "realized_drawdown": 0.59738092,
+      "sides": {
+        "long": 594,
+        "short": 592
+      },
+      "win_rate": 0.253794,
+      "worst_usdt": -0.36763303
+    },
+    {
+      "by_pair": {
+        "ETH/USDT:USDT": 465,
+        "SOL/USDT:USDT": 665
+      },
+      "count": 1130,
+      "decisions": {
+        "allow": 1130,
+        "below_min_or_over_max": 8,
+        "below_notional": 357,
+        "daily_brake": 577,
+        "end_of_sample": 1,
+        "framework_minimum": 25,
+        "intrabar_exit": 40,
+        "portfolio_full": 1771
+      },
+      "engine_rejections": 1771,
+      "entries_below_30_balance": 301,
+      "exits": {
+        "exit_signal": 569,
+        "stop_loss": 561
+      },
+      "fee": 0.002,
+      "final_usdt": 8.59500636,
+      "friction_usdt": 104.8032294,
+      "funding_check_usdt": -0.40690429,
+      "funding_usdt": -0.40690429,
+      "gross_usdt": 33.80514,
+      "group": "Trend-double",
+      "loss_over_plan": 0,
+      "max_estimated_loss": 0.39999049,
+      "max_pnl_error": 5e-09,
+      "max_stake_usdt": 27.50416,
+      "net_usdt": -71.40499364,
+      "realized_drawdown": 0.89355516,
+      "sides": {
+        "long": 572,
+        "short": 558
+      },
+      "win_rate": 0.222124,
+      "worst_usdt": -0.38547781
+    }
+  ],
+  "rules_sha256": "7a7311456a549c86cfef077a7572165f1834210b2410dda01b1790e0e53dcd71",
+  "signal_windows": [
+    12,
+    48
+  ],
+  "stake_amount": "unlimited",
+  "start": "2025-01-01",
+  "stop_exclusive": "2026-06-01",
+  "stoploss": 0.01,
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT"
+  ],
+  "timeframe": "15m",
+  "wallet_usdt": 80.0
+}

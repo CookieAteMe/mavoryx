@@ -8,7 +8,6 @@ import sqlite3
 import urllib.error
 from contextlib import closing
 from datetime import UTC, datetime, timedelta
-from pathlib import Path
 from xml.etree.ElementTree import ParseError
 
 from poc.binance_public_poc import NEWS, canonical_news_url, fetch, news_records
@@ -44,10 +43,14 @@ def connect(path):
 
 def ingest(db, raw, observed):
     when = stamp(observed)
+    if not isinstance(raw, bytes) or not 0 < len(raw) <= 2_000_000:
+        raise ValueError('invalid feed payload')
     records = news_records(raw, when)
     if not records:
         raise ValueError('empty feed')
     with db:
+        # Serialize the watermark check with the subsequent inserts.
+        db.execute('BEGIN IMMEDIATE')
         last = db.execute('SELECT max(observed) FROM scans').fetchone()[0]
         if last and when <= last:
             raise ValueError('non-monotonic scan time')
@@ -55,6 +58,8 @@ def ingest(db, raw, observed):
                    (when, 'ok', hashlib.sha256(raw).hexdigest(), raw))
         count = 0
         for rec in records:
+            if not rec['guid']:
+                raise ValueError('missing news identity')
             aliases = ['guid:' + rec['guid']]
             if rec['url']:
                 aliases.append('url:' + canonical_news_url(rec['url']))
@@ -72,19 +77,33 @@ def ingest(db, raw, observed):
             prev = db.execute('SELECT digest FROM versions WHERE story=? ORDER BY observed DESC LIMIT 1',
                               (story,)).fetchone()
             if prev != (digest,):
+                if db.execute('SELECT 1 FROM versions WHERE story=? AND observed=?',
+                              (story, when)).fetchone():
+                    raise ValueError('multiple revisions in one scan')
                 db.execute('INSERT INTO versions VALUES (?, ?, ?, ?)',
                            (story, when, digest, json.dumps(rec, ensure_ascii=False)))
                 count += 1
     return {'seen': len(records), 'new_versions': count, 'retrieved_at': when}
 
 
+def scan_status(db, asof):
+    cutoff = stamp(asof)
+    recent = db.execute('SELECT observed,status FROM scans WHERE observed<=? '
+                        'ORDER BY observed DESC LIMIT 1', (cutoff,)).fetchone()
+    if not recent:
+        return 'no_scan'
+    if recent[1] != 'ok':
+        return 'feed_error'
+    if datetime.fromisoformat(cutoff) - datetime.fromisoformat(recent[0]) > timedelta(minutes=15):
+        return 'stale_scan'
+    return 'ok'
+
+
 def eligible(db, asof):
     """Only versions actually observed by decision time. Never use a later revision."""
     cutoff = stamp(asof)
     now = datetime.fromisoformat(cutoff)
-    recent = db.execute('SELECT observed,status FROM scans WHERE observed<=? '
-                        'ORDER BY observed DESC LIMIT 1', (cutoff,)).fetchone()
-    if not recent or recent[1] != 'ok' or now - datetime.fromisoformat(recent[0]) > timedelta(minutes=15):
+    if scan_status(db, cutoff) != 'ok':
         return []
     rows = db.execute("""
         SELECT story, first_seen, observed, digest, payload FROM versions JOIN stories ON id=story
@@ -107,7 +126,7 @@ def collect(db, getter=fetch):
     try:
         raw = getter(NEWS)
         return ingest(db, raw, datetime.now(UTC).isoformat())
-    except (OSError, ValueError, ParseError) as exc:
+    except (OSError, ValueError, LookupError, ParseError) as exc:
         status = str(exc.code) if isinstance(exc, urllib.error.HTTPError) else type(exc).__name__
         with db:
             db.execute('INSERT INTO scans(observed,status) VALUES (?,?)',
