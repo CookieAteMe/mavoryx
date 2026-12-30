@@ -12,6 +12,7 @@ dev = ["pytest>=9.2,<10"]
 package = false
 
 [tool.pytest.ini_options]
-testpaths = ["poc"]
+testpaths = ["poc", "research", "tests"]
+pythonpath = ["."]
 python_files = ["test_*.py"]
 addopts = "-ra"
