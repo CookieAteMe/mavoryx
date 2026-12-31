@@ -24,6 +24,7 @@ ACCEPTANCE_TESTS = (
 )
 PHASE2_TESTS = (
     "research/test_agent.py",
+    "research/test_announcements.py",
     "research/test_agent_acceptance.py",
     "research/test_public_notice_acceptance.py",
     "research/test_filters.py",
@@ -200,6 +201,10 @@ def main() -> int:
         for relative in ACCEPTANCE_TESTS:
             copy_from_root(relative, candidate_tree)
         for name, paths in (("p0_funding", (ACCEPTANCE_TESTS[0],)),
+                            ("announcement_adapter", (
+                                "research/test_announcements.py",
+                                "research/test_announcement_candidate_acceptance.py",
+                            )),
                             ("phase2_contract", PHASE2_TESTS)):
             missing = missing_suite(name, paths, candidate_tree)
             result = missing or run_pytest(name, paths, candidate_tree, args.timeout)
@@ -219,6 +224,10 @@ def main() -> int:
         summary["combination"]["candidate_overlay_sha256"] = candidate_overlay_hashes
         summary["combination"]["phase2_tree_head_sha"] = phase2_sha
         for name, paths in (("combined_p0_funding", (ACCEPTANCE_TESTS[0],)),
+                            ("combined_announcement_adapter", (
+                                "research/test_announcements.py",
+                                "research/test_announcement_candidate_acceptance.py",
+                            )),
                             ("combined_phase2_contract", PHASE2_TESTS),
                             ("combined_key_regression", KEY_TESTS),
                             ("combined_full_regression", None)):
