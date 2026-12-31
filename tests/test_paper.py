@@ -180,6 +180,41 @@ def test_missing_settlement_does_not_block_exit_or_finalize_early(ledger):
     assert D(trade["net"]) == ledger.state.cash - WALLET
 
 
+def test_multi_settlement_batch_waits_for_complete_history_and_deduplicates(ledger):
+    first_due = START + 120000
+    second_due = first_due + 28_800_000
+    next_due = second_due + 28_800_000
+    ledger.add(START + 1000, scan(due=first_due))
+    add_quote(ledger, 3000, "60.60", due=first_due)
+    add_quote(ledger, second_due - START + 900, "60.60", due=next_due)
+    assert len(ledger.state.position.due) == 1
+    add_quote(ledger, second_due - START + 2000, "59.00", due=next_due)
+    add_quote(ledger, second_due - START + 4000, "59.00", due=next_due)
+    assert ledger.state.position.remaining == 0
+    assert report(ledger)["trades"] == 0
+    before_settlement = ledger.state.cash
+
+    first = Funding("SOLUSDT", first_due + 2, D(".001"), D("60"))
+    second = Funding("SOLUSDT", second_due + 2, D(".001"), D("59"))
+    expected = -(D("60") + D("59")) * ledger.state.position.original * D(".001")
+
+    with pytest.raises(ValueError):
+        ledger.add(second_due + 5000, (first,))
+    assert ledger.state.cash == before_settlement
+    assert len(ledger.state.position.due) == 1
+    assert report(ledger)["trades"] == 0
+
+    facts = ledger.add(second_due + 6000, (first, second))
+    assert [fact["kind"] for fact in facts] == ["funding", "funding", "trade"]
+    assert ledger.state.cash == before_settlement + expected
+    assert ledger.state.position is None
+    assert report(ledger)["funding_usdt"] == expected
+    assert report(ledger)["trades"] == 1
+
+    assert ledger.add(second_due + 7000, (first, second)) == []
+    assert ledger.state.cash == before_settlement + expected
+
+
 def test_streak_and_utc_day_limit(ledger):
     for i in range(3):
         start = i * BAR_MS

@@ -326,8 +326,12 @@ class State:
         if not p or not p.due or not rows:
             raise ValueError("no matching liability or settlement")
         due = p.due[0]
-        if rows[0].time_ms // 1000 != due.start_ms // 1000 or any(
-            b.time_ms <= a.time_ms for a, b in pairwise(rows)
+        start_second = due.start_ms // 1000
+        end_second = due.end_ms // 1000
+        if (
+            rows[0].time_ms // 1000 != start_second
+            or (end_second - start_second > 1 and rows[-1].time_ms // 1000 != end_second)
+            or any(b.time_ms <= a.time_ms for a, b in pairwise(rows))
         ):
             raise ValueError("missing or duplicate settlement")
         for row in rows:
