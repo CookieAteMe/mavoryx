@@ -66,3 +66,14 @@ env -i PATH="$PATH" HOME="$PWD/.tmp-for-research" LANG=en_US.UTF-8 \
 ```
 
 原始响应、首次观测、修订和失败状态保存在 `research-data/observations.sqlite3`。新闻标题视为外部数据。过滤器只允许最近 15 分钟内扫描成功、已观察到且发布时间距决策不超过 60 分钟的版本。简单英文规则要求标题只提到一个关注币种。Mock 只接收匹配的最多八条公开证据和币种，没有工具。无证据、超时、晚到、币种或引用不符时，该分支观望。命令只输出覆盖计数，新闻组和模型组收益保持为空。
+
+## 6. Phase 2 只读研究 Agent
+
+首个离线版本将相同闭合 K 线上的原技术策略结果与新闻证据过滤后的研究建议同时输出。它不读取冻结留出集，不访问网络或付费服务，也没有交易执行入口。
+
+```sh
+uv run --locked --offline python -B -m research.demo_agent
+uv run --locked --offline pytest -p no:cacheprovider -q research/test_agent.py research/test_filters.py research/test_news.py
+```
+
+接口、输入输出契约、证据时效和安全回退见 [Phase 2 使用说明](../docs/11-phase2-readonly-research-agent.md)。

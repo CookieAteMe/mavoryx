@@ -64,3 +64,4 @@ uv run --locked --offline python -B poc/offline_review.py
 - [基线实验协议](research/protocol.md)说明回测假设。研究记录应包含数据来源、UTC 时间、校验和、运行环境及数据质量检查结果。
 - [早期研究结果](docs/08-first-phase-development.md)汇总回测表现、逐笔风控审计和未验证范围。
 - [研究复跑指南](research/README.md)包含独立 Freqtrade 环境与数据归档步骤。
+- [Phase 2 只读研究 Agent](docs/11-phase2-readonly-research-agent.md)说明离线入口、契约和安全回退。
