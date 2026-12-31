@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "completed_at_utc": "2026-12-31",
+  "source_snapshot_sha256": "a8af15969f99b46057db6e964d5e72e91a7da3cf5ecab82ada3c7194eedeb7e4",
+  "software": {
+    "base_commit": "160f12a7c4fd90c5d3e8bcbefed78eb27403ffab",
+    "orca_checkpoint": "7dcd6b1dd9727287d3bcadcebaa9f89b74f441ea",
+    "python": "3.12.14",
+    "uv": "0.12.5",
+    "mavoryx_version": "0.1.0",
+    "repository": ".",
+    "isolated_snapshot": "./.tmp-for-research/phase1-p0.e127c7ii/snapshot",
+    "working_tree_pristine": false,
+    "preexisting_pending_paths": 24,
+    "unchanged_preexisting_paths_against_checkpoint": 20,
+    "paths_modified_by_this_acceptance_task": [
+      "README.md",
+      "docs/10-paper-core.md",
+      "mavoryx/__main__.py",
+      "tests/test_storage.py"
+    ],
+    "snapshot_manifest": "./.tmp-for-research/phase1-p0.e127c7ii/source-manifest.json",
+    "snapshot_contents": "all tracked and unignored untracked project files except this self-referential acceptance JSON"
+  },
+  "proxy_hint": {
+    "message": "提示：联网读取 Binance 公开行情前，请先打开代理。",
+    "stream": "stderr",
+    "normal_stdout_remains_json": true,
+    "commands": [
+      "python -B -m mavoryx market",
+      "python -B -m mavoryx paper --seconds 132 --db <temporary-ledger>"
+    ],
+    "offline_replay_and_status_have_no_hint": true
+  },
+  "realtime_public_observations": {
+    "network_result": "success with the available proxy",
+    "command": ".venv/bin/python -B -m mavoryx market",
+    "market_observation_file": "./.tmp-for-research/phase1-p0.e127c7ii/market-1.json",
+    "paper_command": ".venv/bin/python -B -m mavoryx paper --seconds 132 --db <temporary-ledger>",
+    "paper_first_session_started_utc": "2026-12-31T06:28:03Z",
+    "paper_restart_started_utc": "2026-12-31T06:30:15Z",
+    "paper_restart_command": ".venv/bin/python -B -m mavoryx paper --seconds 15 --db <same-temporary-ledger>",
+    "scan_boundaries_utc": [
+      "2026-12-31T06:15:00Z",
+      "2026-12-31T06:30:00Z"
+    ],
+    "scan_observed_at_utc": [
+      "2026-12-31T06:28:10.338Z",
+      "2026-12-31T06:30:08.123Z"
+    ],
+    "symbols_each_scan": [
+      "BTCUSDT",
+      "ETHUSDT",
+      "SOLUSDT"
+    ],
+    "signals": "six no_cross decisions",
+    "restart_same_boundary": "unchanged two journal events after restart; restart status matched pre-restart paper summary",
+    "final_ledger": {
+      "events": 2,
+      "cash_usdt": "80",
+      "fills": 0,
+      "trades": 0,
+      "exchange_orders": 0
+    },
+    "complete_trade_reconciliation": "not observed because no natural signal; no forced entry"
+  },
+  "historical_replay_and_research": {
+    "scope": "development period only; research.check_paper_signals does not feed reserved holdout bars to strategy",
+    "period_start_utc": "2025-01-01",
+    "period_stop_exclusive_utc": "2026-06-01",
+    "command": ".venv/bin/python -B -m research.check_paper_signals",
+    "result": {
+      "raw_crossings": 3909,
+      "after_separation": 1135,
+      "filtered": 2774
+    },
+    "orders_or_execution_created_by_signal_check": false,
+    "frozen_baseline_artifact_dir": "research-data/results/run-20261230T040444.387083Z",
+    "all_eight_baseline_ledger_hashes_match_reference": true,
+    "technical_baseline_documented_result": {
+      "start_usdt": "80",
+      "end_usdt": "40.83",
+      "net_usdt": "-39.17",
+      "gross_usdt": "28.93",
+      "fees_spread_slippage_usdt": "67.58",
+      "funding_usdt": "-0.53",
+      "source": "docs/08-first-phase-development.md"
+    },
+    "reserved_holdout_used": false
+  },
+  "synthetic_and_fault_injection": {
+    "offline_replay_command": ".venv/bin/python -B -m mavoryx replay --brief --db <temporary-synthetic-ledger>",
+    "installed_wheel_replay_summary": {
+      "journal_events": 9,
+      "closed_trades": 2,
+      "fills": 5,
+      "final_cash_usdt": "79.91362710",
+      "exit_reasons": [
+        "take_profit",
+        "stop_loss"
+      ],
+      "exchange_orders": 0
+    },
+    "risk_and_execution_coverage": "baseline suite covers entry, new-book fill, protection, reduce-only exits, fees, actual and missing funding settlement, retries, deduplication, restart, and transaction rollback with synthetic inputs; it does not make these real-market observations"
+  },
+  "isolation_verification": {
+    "source": "./.tmp-for-research/phase1-p0.e127c7ii/snapshot",
+    "setup": "UV_PROJECT_ENVIRONMENT=<temporary>/test-venv uv sync --locked --offline --python 3.12",
+    "tests": "snapshot/test-venv/bin/python -B -m pytest -p no:cacheprovider -q --basetemp <temporary>/pytest-tmp",
+    "result": "142 passed, 24 subtests passed",
+    "build": "uv build --offline --wheel",
+    "install": "uv pip install --offline --no-deps --python <temporary>/install-venv/bin/python <temporary>/wheel/mavoryx-0.1.0-py3-none-any.whl",
+    "installed_package": "mavoryx 0.1.0",
+    "installed_replay_and_readonly_status_match": true,
+    "freqtrade_environment": {
+      "python": "3.12.14",
+      "engine_tests": "9 passed",
+      "baseline_verify": "four groups and eight ledgers verified against research/baseline-summary.json"
+    }
+  },
+  "blocking_items": [
+    "Natural public-market entry, fill, protected exit and full fee and applicable funding reconciliation remain unverified because both current public scans were no_cross.",
+    "Public network sessions run only while their local process is active. This task did not run a longer stability soak."
+  ],
+  "commands": [
+    "uv sync --locked --offline --python 3.12",
+    ".venv/bin/python -B -m mavoryx market",
+    ".venv/bin/python -B -m mavoryx paper --seconds 132 --db <temporary-ledger>",
+    ".venv/bin/python -B -m mavoryx paper --seconds 15 --db <same-temporary-ledger>",
+    ".venv/bin/python -B -m mavoryx status --source paper --history --db <same-temporary-ledger>",
+    ".venv/bin/python -B -m research.check_paper_signals",
+    ".venv-freqtrade/bin/python -B -m research.check_engine",
+    ".venv-freqtrade/bin/python -B -m research.backtest --verify",
+    "snapshot/test-venv/bin/python -B -m pytest -p no:cacheprovider -q",
+    "uv build --offline --wheel",
+    "installed-wheel/python -I -B -m mavoryx replay",
+    "installed-wheel/python -I -B -m mavoryx status"
+  ],
+  "temporary_evidence_directory": "./.tmp-for-research/phase1-p0.e127c7ii",
+  "not_operated": [
+    "credentials",
+    "private account endpoints",
+    "exchange order APIs",
+    "live orders",
+    "proxy configuration"
+  ]
+}

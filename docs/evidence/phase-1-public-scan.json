@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "source": "binance_usdm_public",
+  "mode": "PAPER",
+  "private_account": false,
+  "exchange_orders": 0,
+  "model_calls": 0,
+  "cash_usdt": "80",
+  "scans": [
+    {
+      "closed_at_utc": "2026-12-31T03:15:00+00:00",
+      "observed_at_utc": "2026-12-31T03:25:04.481000+00:00",
+      "input_sha256": "0b98afb5b3076891936ed7b93e067360b6402d41c631498e39a5a961945bcde7",
+      "observations": [
+        {
+          "symbol": "BTCUSDT",
+          "closed_bars": 99,
+          "last": "50855.80",
+          "mark": "50855.70000000",
+          "min_notional": "50",
+          "funding_rate": "0.00010000",
+          "action": "NO_TRADE",
+          "reason": "no_cross"
+        },
+        {
+          "symbol": "ETHUSDT",
+          "closed_bars": 99,
+          "last": "1639.42",
+          "mark": "1639.22000000",
+          "min_notional": "20",
+          "funding_rate": "0.00010000",
+          "action": "NO_TRADE",
+          "reason": "no_cross"
+        },
+        {
+          "symbol": "SOLUSDT",
+          "closed_bars": 99,
+          "last": "61.2300",
+          "mark": "61.23624586",
+          "min_notional": "5",
+          "funding_rate": "0.00010000",
+          "action": "NO_TRADE",
+          "reason": "no_cross"
+        }
+      ]
+    },
+    {
+      "closed_at_utc": "2026-12-31T03:30:00+00:00",
+      "observed_at_utc": "2026-12-31T03:30:08.730000+00:00",
+      "input_sha256": "716e9eaf698aff62bbe9ecbfceddf78ded36a09c3ad75ccf3e15d622f6fedede",
+      "observations": [
+        {
+          "symbol": "BTCUSDT",
+          "closed_bars": 99,
+          "last": "50834.70",
+          "mark": "50842.63379070",
+          "min_notional": "50",
+          "funding_rate": "0.00010000",
+          "action": "NO_TRADE",
+          "reason": "no_cross"
+        },
+        {
+          "symbol": "ETHUSDT",
+          "closed_bars": 99,
+          "last": "1639.50",
+          "mark": "1639.60504167",
+          "min_notional": "20",
+          "funding_rate": "0.00010000",
+          "action": "NO_TRADE",
+          "reason": "no_cross"
+        },
+        {
+          "symbol": "SOLUSDT",
+          "closed_bars": 100,
+          "last": "61.2400",
+          "mark": "61.25316252",
+          "min_notional": "5",
+          "funding_rate": "0.00010000",
+          "action": "NO_TRADE",
+          "reason": "no_cross"
+        }
+      ]
+    }
+  ]
+}
