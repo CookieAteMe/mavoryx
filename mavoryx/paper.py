@@ -17,6 +17,7 @@ from .risk import DAY_LIMIT, MAX_LOSS, RISK, WALLET, Account, Plan, assess, redu
 from .strategy import FLAT, LONG, SHORT, Strategy, analyze, bracket
 
 DAY_MS = 86_400_000
+FUNDING_INTERVAL_MS = 28_800_000
 ENTRY_TTL_MS = 30_000
 SCAN_WINDOW_MS = 60_000
 
@@ -97,8 +98,12 @@ class Position:
     def observe_funding(self, quote: Quote, at: int):
         # The quantity before this tick's reductions was held through all missed settlements.
         if self.next_funding_ms and self.next_funding_ms <= at:
-            self.due.append(Due(self.next_funding_ms, at, self.remaining))
-            self.next_funding_ms = 0
+            start_ms = self.next_funding_ms
+            end_ms = start_ms
+            while self.next_funding_ms <= at:
+                end_ms = self.next_funding_ms
+                self.next_funding_ms += FUNDING_INTERVAL_MS
+            self.due.append(Due(start_ms, end_ms, self.remaining))
         if at < quote.next_funding_time_ms and (
             not self.next_funding_ms or quote.next_funding_time_ms < self.next_funding_ms
         ):
@@ -327,18 +332,18 @@ class State:
             raise ValueError("no matching liability or settlement")
         due = p.due[0]
         start_second = due.start_ms // 1000
-        end_second = due.end_ms // 1000
+        expected_count = (due.end_ms - due.start_ms) // FUNDING_INTERVAL_MS + 1
         if (
-            rows[0].time_ms // 1000 != start_second
-            or (end_second - start_second > 1 and rows[-1].time_ms // 1000 != end_second)
+            (due.end_ms - due.start_ms) % FUNDING_INTERVAL_MS
+            or len(rows) != expected_count
             or any(b.time_ms <= a.time_ms for a, b in pairwise(rows))
         ):
             raise ValueError("missing or duplicate settlement")
-        for row in rows:
+        for index, row in enumerate(rows):
             if (
                 row.symbol != p.order.plan.symbol
                 or row.time_ms < due.start_ms
-                or row.time_ms // 1000 > due.end_ms // 1000
+                or row.time_ms // 1000 != (start_second + index * FUNDING_INTERVAL_MS // 1000)
                 or row.time_ms > self.last_ms
             ):
                 raise ValueError("unexpected funding event")
