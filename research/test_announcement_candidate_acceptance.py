@@ -117,3 +117,50 @@ def test_recommend_adapter_is_read_only_and_preserves_technical_baseline(tmp_pat
     assert captured["constraints"]["may_trade"] is False
     assert captured["untrusted_news"][0]["event_time"] == "2026-12-31T04:30:00.000000+00:00"
     assert captured["untrusted_news"][0]["available_at"] == "2026-12-30T03:10:00.000000+00:00"
+
+
+def test_product_recommendation_observes_for_expired_low_confidence_and_conflict(tmp_path):
+    cases = (
+        ("expired", "Binance will list Bitcoin (BTC)", "Wed, 30 Dec 2026 01:00:00 GMT", None),
+        ("low", "Bitcoin community update", "Wed, 30 Dec 2026 03:05:00 GMT", None),
+        ("conflict", "Binance will list Bitcoin (BTC)", "Wed, 30 Dec 2026 03:05:00 GMT",
+         "Binance will delist Bitcoin (BTC)"),
+    )
+    snapshot = next(
+        item for item in scan(boundary=DECISION_MS) if item.quote.symbol == "BTCUSDT"
+    )
+
+    for name, title, published, conflicting_title in cases:
+        called = False
+
+        def model(_):
+            nonlocal called
+            called = True
+            raise AssertionError("unusable notice evidence must not call model")
+
+        with closing(connect(tmp_path / f"{name}.sqlite3")) as db:
+            ingest(
+                db,
+                feed(title, guid=f"{name}-a", url=f"https://example.test/{name}-a",
+                     published=published),
+                "2026-12-30T03:10:00Z",
+            )
+            expected_reason = {
+                "expired": "no_matching_news",
+                "low": "low_confidence",
+                "conflict": "conflicting_evidence",
+            }[name]
+            if conflicting_title:
+                ingest(
+                    db,
+                    feed(conflicting_title, guid=f"{name}-b",
+                         url=f"https://example.test/{name}-b", published=published),
+                    "2026-12-30T03:11:00Z",
+                )
+            result = recommend(
+                db, snapshot, DECISION_AT, model=model, completed_at=COMPLETED_AT
+            )
+
+        assert result["action"] == "NO_TRADE"
+        assert result["reason"] == expected_reason
+        assert called is False

@@ -22,6 +22,9 @@ ACCEPTANCE_TESTS = (
     "research/test_agent_acceptance.py",
     "research/test_public_notice_acceptance.py",
 )
+ANNOUNCEMENT_ACCEPTANCE_TESTS = (
+    "research/test_announcement_candidate_acceptance.py",
+)
 PHASE2_TESTS = (
     "research/test_agent.py",
     "research/test_announcements.py",
@@ -198,12 +201,12 @@ def main() -> int:
         candidate_full = run_pytest("candidate_full_regression", None, candidate_tree, args.timeout)
         record_suite(summary, evidence_dir, candidate_full)
 
-        for relative in ACCEPTANCE_TESTS:
+        for relative in (*ACCEPTANCE_TESTS, *ANNOUNCEMENT_ACCEPTANCE_TESTS):
             copy_from_root(relative, candidate_tree)
         for name, paths in (("p0_funding", (ACCEPTANCE_TESTS[0],)),
                             ("announcement_adapter", (
                                 "research/test_announcements.py",
-                                "research/test_announcement_candidate_acceptance.py",
+                                *ANNOUNCEMENT_ACCEPTANCE_TESTS,
                             )),
                             ("phase2_contract", PHASE2_TESTS)):
             missing = missing_suite(name, paths, candidate_tree)
@@ -219,14 +222,14 @@ def main() -> int:
             candidate_file = candidate_tree / relative
             shutil.copyfile(candidate_file, target)
             candidate_overlay_hashes[relative] = hashlib.sha256(candidate_file.read_bytes()).hexdigest()
-        for relative in ACCEPTANCE_TESTS:
+        for relative in (*ACCEPTANCE_TESTS, *ANNOUNCEMENT_ACCEPTANCE_TESTS):
             copy_from_root(relative, combined_tree)
         summary["combination"]["candidate_overlay_sha256"] = candidate_overlay_hashes
         summary["combination"]["phase2_tree_head_sha"] = phase2_sha
         for name, paths in (("combined_p0_funding", (ACCEPTANCE_TESTS[0],)),
                             ("combined_announcement_adapter", (
                                 "research/test_announcements.py",
-                                "research/test_announcement_candidate_acceptance.py",
+                                *ANNOUNCEMENT_ACCEPTANCE_TESTS,
                             )),
                             ("combined_phase2_contract", PHASE2_TESTS),
                             ("combined_key_regression", KEY_TESTS),

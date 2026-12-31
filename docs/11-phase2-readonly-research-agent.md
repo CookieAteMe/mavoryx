@@ -72,6 +72,6 @@ P0 边界还要求三笔及以上结算时缺中间行必须拒绝，以及合�
 
 资金费调度不能把 8 小时当作交易所恒定规则。仓库现有公开历史导入器按每条 `funding_interval_hours` 推进预期结算时点，并允许 1 到 24 小时的正整数间隔，早期架构记录也明确要求按实际结算时点入账而不能固定假设每 8 小时。因此验收额外包含 4 小时间隔的合成用例。若实现无法根据实际调度表示和结算该时点，应保留为 P0 阻塞或明确缩小产品支持范围，不能用 8 小时夹具通过替代动态日程验收。
 
-固定公告事件时间提交为 `c921baea9456728025c6ec160d9e66e3f4e8f36d`，其父提交是 `f6dc47c20bb883c5e9eeff9d0c4ba5699329b11e`，并以 `f7696da3e862c947e626db3fa3df0b896fa45149` 为祖先。`research/test_announcements.py` 直接调用 `semantic_evidence` 与 `research.agent.recommend`，覆盖带时区标题时间 UTC 归一化、时间缺失/歧义/无效/无时区原因、未来计划事件的观测门、晚到与修订版本的历史隔离。独立附加的 `research/test_announcement_candidate_acceptance.py` 扩展跨来源同事件去重、BTC/ETH/SOL 关联、可用时点字段和只读账本/技术基线检查。测试输入使用合成 RSS 和固定 Mock，不能证明真实公告内容、事件语义或模型质量。
+固定公告事件时间提交为 `c921baea9456728025c6ec160d9e66e3f4e8f36d`，其父提交是 `f6dc47c20bb883c5e9eeff9d0c4ba5699329b11e`，并以 `f7696da3e862c947e626db3fa3df0b896fa45149` 为祖先。`research/test_announcements.py` 直接调用 `semantic_evidence` 与 `research.agent.recommend`，覆盖带时区标题时间 UTC 归一化、时间缺失/歧义/无效/无时区原因、未来计划事件的观测门、晚到与修订版本的历史隔离。独立附加的 `research/test_announcement_candidate_acceptance.py` 扩展跨来源同事件去重、BTC/ETH/SOL 关联、过期/低置信度/冲突观望、可用时点字段和只读账本/技术基线检查。测试输入使用合成 RSS 和固定 Mock，不能证明真实公告内容、事件语义或模型质量。
 
 事件时间解析只接受标题中唯一完整 ISO 8601 日期时间及显式时区。自然语言日期、时区缩写、缺秒时间、时间区间与正文时间未纳入支持范围，解析不确定时保留空值和原因。
