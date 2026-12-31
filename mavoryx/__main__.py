@@ -16,6 +16,7 @@ from .storage import Ledger, LedgerError, json_value
 from .strategy import Strategy, analyze
 
 BASE = Path("paper-data")
+PROXY_HINT = "提示：联网读取 Binance 公开行情前，请先打开代理。"
 
 
 def show(value):
@@ -139,6 +140,8 @@ def main(argv=None):
         sub.add_argument("--fast", type=int, default=12, help="快均线周期")
         sub.add_argument("--slow", type=int, default=48, help="慢均线周期")
     args = parser.parse_args(argv)
+    if args.command in ("market", "paper"):
+        print(PROXY_HINT, file=sys.stderr, flush=True)
     try:
         if args.command == "market":
             show(

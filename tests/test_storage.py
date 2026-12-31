@@ -4,6 +4,7 @@ from decimal import Decimal as D
 
 import pytest
 
+from mavoryx import __main__ as cli
 from mavoryx.__main__ import main
 from mavoryx.market.models import PUBLIC, SYNTHETIC, Funding
 from mavoryx.report import report
@@ -96,16 +97,50 @@ def test_cli_offline_without_cwd_and_readonly(tmp_path, monkeypatch, capsys):
     assert main(["status"]) == 2 and not db.exists()
     capsys.readouterr()
     assert main(["replay"]) == 0
-    summary = json.loads(capsys.readouterr().out)
+    replay_output = capsys.readouterr()
+    assert replay_output.err == ""
+    summary = json.loads(replay_output.out)
     before = db.read_bytes()
     assert main(["status", "--history"]) == 0
-    after = json.loads(capsys.readouterr().out)
+    status_output = capsys.readouterr()
+    assert status_output.err == ""
+    after = json.loads(status_output.out)
     assert len(after.pop("history")) == 9
     assert summary == after and db.read_bytes() == before
     assert main(["paper", "--seconds", "1", "--db", str(db)]) == 2
     assert db.read_bytes() == before
     assert main(["replay"]) == 0
     assert db.read_bytes() == before
+
+
+@pytest.mark.parametrize("command", ["market", "paper"])
+def test_network_cli_hints_before_access_and_preserves_json(
+    command, tmp_path, monkeypatch, capsys
+):
+    def check_hint():
+        captured = capsys.readouterr()
+        assert captured.out == ""
+        assert captured.err.startswith("提示：")
+        assert "请先打开代理" in captured.err
+        assert len(captured.err.splitlines()) == 1
+
+    def fetch_markets():
+        check_hint()
+        return scan()
+
+    def poll(ledger, seconds, notify):
+        check_hint()
+        return True
+
+    monkeypatch.setattr(cli.feed, "fetch_markets", fetch_markets)
+    monkeypatch.setattr(cli, "poll", poll)
+    args = [command]
+    if command == "paper":
+        args.extend(["--db", str(tmp_path / "paper.sqlite3")])
+    assert main(args) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["source"] == PUBLIC
+    assert result["exchange_orders"] == 0
 
 
 def test_brief_shows_real_ledger_results(tmp_path, capsys):
