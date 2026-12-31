@@ -1,0 +1,70 @@
+{
+  "fixture": {
+    "license": "synthetic",
+    "source": "inline example.test RSS",
+    "external_calls": false
+  },
+  "semantic_reason": "eligible",
+  "semantic_evidence": [
+    {
+      "id": "rss:1:144b842c52bead93:2026-12-30T03:10:00.000000+00:00",
+      "source": "coindesk_rss",
+      "story_id": "1",
+      "announcement_id": "1",
+      "event_id": "54052681b5baf15f26db",
+      "version_id": "rss:1:144b842c52bead93:2026-12-30T03:10:00.000000+00:00",
+      "announcement_text": "Binance will list Bitcoin (BTC)",
+      "published_at": "2026-12-30T03:05:00+00:00",
+      "event_time": null,
+      "event_time_text": null,
+      "event_time_basis": "not_present",
+      "first_observed_at": "2026-12-30T03:10:00.000000+00:00",
+      "available_at": "2026-12-30T03:10:00.000000+00:00",
+      "asset_symbol": "BTCUSDT",
+      "asset_basis": [
+        "bitcoin",
+        "btc"
+      ],
+      "asset_link_reason": "exact_text_match",
+      "event_type": "listing",
+      "polarity": "positive",
+      "confidence": 0.9,
+      "duplicate_evidence_ids": [
+        "rss:1:144b842c52bead93:2026-12-30T03:10:00.000000+00:00"
+      ]
+    }
+  ],
+  "recommendation": {
+    "schema_version": 1,
+    "symbol": "BTCUSDT",
+    "decision_at": "2026-12-30T03:15:00.000000+00:00",
+    "baseline_action": "LONG",
+    "baseline_reason": "cross_up",
+    "action": "LONG",
+    "reason": "model_agreement",
+    "evidence_ids": [
+      "rss:1:144b842c52bead93:2026-12-30T03:10:00.000000+00:00"
+    ],
+    "model_calls": 1,
+    "tool_calls": 3,
+    "read_only": true,
+    "baseline": {
+      "action": "LONG",
+      "reason": "cross_up",
+      "regime": "UP",
+      "fast_sma": "50041.66666666666666666666667",
+      "slow_sma": "50010.41666666666666666666667",
+      "change": "0.01",
+      "volume": "100"
+    },
+    "model": {
+      "action": "long",
+      "symbol": "BTCUSDT",
+      "confidence": 0.8,
+      "evidence_ids": [
+        "rss:1:144b842c52bead93:2026-12-30T03:10:00.000000+00:00"
+      ],
+      "risk_note": "synthetic offline fixture"
+    }
+  }
+}

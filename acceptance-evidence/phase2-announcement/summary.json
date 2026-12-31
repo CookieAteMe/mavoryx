@@ -1,0 +1,148 @@
+{
+  "started_at": "2026-12-31T09:54:09.186237+00:00",
+  "finished_at": "2026-12-31T09:54:11.400075+00:00",
+  "baseline_sha": "c3ce7780173e56ace4139269c698ef95daa2936a",
+  "phase2_sha": "f7696da3e862c947e626db3fa3df0b896fa45149",
+  "announcement_sha": "c921baea9456728025c6ec160d9e66e3f4e8f36d",
+  "acceptance_source_sha": "8d2f514bea0bd0695192ce188e493cf47fa72856",
+  "composition": "clean c921baea archive with research acceptance files overlaid from the 8d2f514 tree; P0 test and implementation paths excluded",
+  "acceptance_file_sha256": {
+    "research/accept_phase2.py": "275a09842b9b160ac69f089fdf2592dfe9b50880b994d9a5ce794f5d2440076a",
+    "research/accept_public_notice_fixtures.py": "b6f3d7e4af98272a0ec5acd4da6154bc023e0ce173b542090cad12514e0a11a6",
+    "research/test_agent_acceptance.py": "7c47227e9a50925145377274951d07042220bb01d68d62f4a898fdc487ada9e9",
+    "research/test_public_notice_acceptance.py": "2f0880067d83dea97e2129e19eca76fb97adf37ffdfdf711c8811fdf4d80d5a0",
+    "research/test_announcement_candidate_acceptance.py": "562596b2603b63c0eb4d64be5873f446fa87d7928a607a9737ce0adfd834fdf5",
+    "scripts/accept_phase2_announcement_integration.py": "79eb524ce486ba02e61b52f37c120c2cf8c009a89109d4cc197f5cd9c4778f0b",
+    "docs/phase2-announcement-integration-acceptance.md": "f3ac0ab116b3cdbe4f8f1f5c78456f381c61b0503c936dcc9935f695815ccd1d"
+  },
+  "suites": [
+    {
+      "name": "focused_contract",
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "-q",
+        "research/test_announcements.py",
+        "research/test_agent.py",
+        "research/test_filters.py",
+        "research/test_news.py",
+        "research/test_agent_acceptance.py",
+        "research/test_public_notice_acceptance.py",
+        "research/test_announcement_candidate_acceptance.py"
+      ],
+      "exit_status": 0,
+      "counts": {
+        "passed": 58,
+        "failed": 0,
+        "xfailed": 1,
+        "xpassed": 0,
+        "subtests_passed": 0
+      },
+      "evidence_file": "/Users/ztt/orca/workspaces/ai_projects/whitefish-integration/acceptance-evidence/phase2-announcement/00-focused_contract.txt"
+    },
+    {
+      "name": "full_regression",
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "-q"
+      ],
+      "exit_status": 0,
+      "counts": {
+        "passed": 183,
+        "failed": 0,
+        "xfailed": 1,
+        "xpassed": 0,
+        "subtests_passed": 24
+      },
+      "evidence_file": "/Users/ztt/orca/workspaces/ai_projects/whitefish-integration/acceptance-evidence/phase2-announcement/01-full_regression.txt"
+    },
+    {
+      "name": "demo:research.demo_agent",
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "python",
+        "-B",
+        "-m",
+        "research.demo_agent"
+      ],
+      "exit_status": 0,
+      "counts": {
+        "passed": 0,
+        "failed": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "subtests_passed": 0
+      },
+      "evidence_file": "/Users/ztt/orca/workspaces/ai_projects/whitefish-integration/acceptance-evidence/phase2-announcement/02-demo-research.demo_agent.txt"
+    },
+    {
+      "name": "demo:research.demo_announcements",
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "python",
+        "-B",
+        "-m",
+        "research.demo_announcements"
+      ],
+      "exit_status": 0,
+      "counts": {
+        "passed": 0,
+        "failed": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "subtests_passed": 0
+      },
+      "evidence_file": "/Users/ztt/orca/workspaces/ai_projects/whitefish-integration/acceptance-evidence/phase2-announcement/03-demo-research.demo_announcements.txt"
+    },
+    {
+      "name": "demo:research.demo_event_time",
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "--offline",
+        "python",
+        "-B",
+        "-m",
+        "research.demo_event_time"
+      ],
+      "exit_status": 0,
+      "counts": {
+        "passed": 0,
+        "failed": 0,
+        "xfailed": 0,
+        "xpassed": 0,
+        "subtests_passed": 0
+      },
+      "evidence_file": "/Users/ztt/orca/workspaces/ai_projects/whitefish-integration/acceptance-evidence/phase2-announcement/04-demo-research.demo_event_time.txt"
+    }
+  ],
+  "xfail_contract": {
+    "test": "research.test_public_notice_acceptance.test_pending_product_adapter_contract",
+    "reason": "research.agent has no public-notice version/conflict/threshold contract yet",
+    "scope": "legacy research.agent.recommend_public_notices alias only",
+    "current_interfaces_tested": [
+      "research.agent.recommend",
+      "research.announcements.semantic_evidence"
+    ]
+  },
+  "result": "passed_with_pending_xfail",
+  "exit_status": 0
+}

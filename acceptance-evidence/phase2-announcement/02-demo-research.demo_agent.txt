@@ -1,0 +1,60 @@
+{
+  "mode": "offline_mock",
+  "provider_called": false,
+  "orders_submitted": false,
+  "valid": {
+    "schema_version": 1,
+    "symbol": "BTCUSDT",
+    "decision_at": "2026-12-30T03:15:00.000000+00:00",
+    "baseline_action": "LONG",
+    "baseline_reason": "cross_up",
+    "action": "LONG",
+    "reason": "model_agreement",
+    "evidence_ids": [
+      "rss:1:caba8283d5f16e5c:2026-12-30T03:10:00.000000+00:00"
+    ],
+    "model_calls": 1,
+    "tool_calls": 3,
+    "read_only": true,
+    "baseline": {
+      "action": "LONG",
+      "reason": "cross_up",
+      "regime": "UP",
+      "fast_sma": "50041.66666666666666666666667",
+      "slow_sma": "50010.41666666666666666666667",
+      "change": "0.01",
+      "volume": "100"
+    },
+    "model": {
+      "action": "long",
+      "symbol": "BTCUSDT",
+      "confidence": 0.8,
+      "evidence_ids": [
+        "rss:1:caba8283d5f16e5c:2026-12-30T03:10:00.000000+00:00"
+      ],
+      "risk_note": "fixed offline mock agrees with the technical baseline"
+    }
+  },
+  "timeout": {
+    "schema_version": 1,
+    "symbol": "BTCUSDT",
+    "decision_at": "2026-12-30T03:15:00.000000+00:00",
+    "baseline_action": "LONG",
+    "baseline_reason": "cross_up",
+    "action": "NO_TRADE",
+    "reason": "agent_error",
+    "evidence_ids": [],
+    "model_calls": 1,
+    "tool_calls": 3,
+    "read_only": true,
+    "baseline": {
+      "action": "LONG",
+      "reason": "cross_up",
+      "regime": "UP",
+      "fast_sma": "50041.66666666666666666666667",
+      "slow_sma": "50010.41666666666666666666667",
+      "change": "0.01",
+      "volume": "100"
+    }
+  }
+}

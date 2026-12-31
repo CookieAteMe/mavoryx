@@ -1,0 +1,88 @@
+{
+  "fixture": {
+    "license": "synthetic",
+    "source": "inline example.test RSS",
+    "external_calls": false
+  },
+  "time_parse_cases": [
+    {
+      "case": "explicit_timezone",
+      "semantic_reason": "eligible",
+      "event_time": "2026-12-31T04:30:00.000000+00:00",
+      "event_time_text": "2026-12-31T12:30:00+08:00",
+      "event_time_basis": "title_iso8601_timezone",
+      "published_at": "2026-12-30T03:05:00+00:00",
+      "first_observed_at": "2026-12-30T03:10:00.000000+00:00",
+      "available_at": "2026-12-30T03:10:00.000000+00:00"
+    },
+    {
+      "case": "missing",
+      "semantic_reason": "eligible",
+      "event_time": null,
+      "event_time_text": null,
+      "event_time_basis": "not_present",
+      "published_at": "2026-12-30T03:05:00+00:00",
+      "first_observed_at": "2026-12-30T03:10:01.000000+00:00",
+      "available_at": "2026-12-30T03:10:01.000000+00:00"
+    },
+    {
+      "case": "timezone_missing",
+      "semantic_reason": "eligible",
+      "event_time": null,
+      "event_time_text": "2026-12-31T04:30:00",
+      "event_time_basis": "timezone_missing",
+      "published_at": "2026-12-30T03:05:00+00:00",
+      "first_observed_at": "2026-12-30T03:10:02.000000+00:00",
+      "available_at": "2026-12-30T03:10:02.000000+00:00"
+    },
+    {
+      "case": "invalid",
+      "semantic_reason": "eligible",
+      "event_time": null,
+      "event_time_text": "2026-99-31T04:30:00+00:00",
+      "event_time_basis": "invalid",
+      "published_at": "2026-12-30T03:05:00+00:00",
+      "first_observed_at": "2026-12-30T03:10:03.000000+00:00",
+      "available_at": "2026-12-30T03:10:03.000000+00:00"
+    },
+    {
+      "case": "ambiguous",
+      "semantic_reason": "eligible",
+      "event_time": null,
+      "event_time_text": "2026-12-31T04:30:00+00:00 | 2026-12-31T05:30:00+00:00",
+      "event_time_basis": "ambiguous",
+      "published_at": "2026-12-30T03:05:00+00:00",
+      "first_observed_at": "2026-12-30T03:10:04.000000+00:00",
+      "available_at": "2026-12-30T03:10:04.000000+00:00"
+    }
+  ],
+  "observation_gate": {
+    "case": "future_planned_observation_gate",
+    "before_observation": {
+      "reason": "no_scan",
+      "evidence_count": 0
+    },
+    "after_observation": {
+      "reason": "eligible",
+      "event_time": "2027-01-02T09:00:00.000000+00:00",
+      "available_at": "2026-12-30T03:20:00.000000+00:00"
+    }
+  },
+  "revision": {
+    "case": "historical_version_isolation",
+    "before_revision": {
+      "reason": "eligible",
+      "event_time": "2026-12-31T04:30:00.000000+00:00",
+      "event_time_text": "2026-12-31T12:30:00+08:00",
+      "available_at": "2026-12-30T03:10:00.000000+00:00",
+      "version_id": "rss:1:57f539ced97f568c:2026-12-30T03:10:00.000000+00:00"
+    },
+    "after_revision": {
+      "reason": "eligible",
+      "event_time": "2026-12-31T06:00:00.000000+00:00",
+      "event_time_text": "2026-12-31T14:00:00+08:00",
+      "available_at": "2026-12-30T03:20:00.000000+00:00",
+      "version_id": "rss:1:492fdfce0b8e97ea:2026-12-30T03:20:00.000000+00:00"
+    }
+  }
+}
