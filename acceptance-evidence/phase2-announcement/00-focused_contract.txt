@@ -1,4 +1,4 @@
 .....................................................x.....              [100%]
 =========================== short test summary info ============================
 XFAIL research/test_public_notice_acceptance.py::test_pending_product_adapter_contract - research.agent has no public-notice version/conflict/threshold contract yet
-58 passed, 1 xfailed in 0.31s
+58 passed, 1 xfailed in 0.23s

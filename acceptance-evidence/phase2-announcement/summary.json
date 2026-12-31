@@ -1,19 +1,66 @@
 {
-  "started_at": "2026-12-31T09:54:09.186237+00:00",
-  "finished_at": "2026-12-31T09:54:11.400075+00:00",
+  "started_at": "2026-12-31T10:27:56.692493+00:00",
+  "finished_at": "2026-12-31T10:27:57.896341+00:00",
   "baseline_sha": "c3ce7780173e56ace4139269c698ef95daa2936a",
   "phase2_sha": "f7696da3e862c947e626db3fa3df0b896fa45149",
   "announcement_sha": "c921baea9456728025c6ec160d9e66e3f4e8f36d",
   "acceptance_source_sha": "8d2f514bea0bd0695192ce188e493cf47fa72856",
-  "composition": "clean c921baea archive with research acceptance files overlaid from the 8d2f514 tree; P0 test and implementation paths excluded",
+  "composition": "c3ce778 -> f7696da -> f6dc47c -> c921bae product chain; overlay independent research acceptance files from 8d2f514; exclude P0 implementation and tests",
+  "fixed_commit_metadata": [
+    {
+      "sha": "c3ce7780173e56ace4139269c698ef95daa2936a",
+      "parents": [
+        "70d1e0ac8015d4a7a88f09386aa82f6e5aba0026"
+      ],
+      "tree_sha": "9e36ce236352b2222bd88fdce9028db05d01c2d3"
+    },
+    {
+      "sha": "f7696da3e862c947e626db3fa3df0b896fa45149",
+      "parents": [
+        "c3ce7780173e56ace4139269c698ef95daa2936a"
+      ],
+      "tree_sha": "51bc9d7df2008981969b637297bfaf4eaf74105c"
+    },
+    {
+      "sha": "f6dc47c20bb883c5e9eeff9d0c4ba5699329b11e",
+      "parents": [
+        "f7696da3e862c947e626db3fa3df0b896fa45149"
+      ],
+      "tree_sha": "2106e300abe46704d63f7913d45b75c93d271250"
+    },
+    {
+      "sha": "c921baea9456728025c6ec160d9e66e3f4e8f36d",
+      "parents": [
+        "f6dc47c20bb883c5e9eeff9d0c4ba5699329b11e"
+      ],
+      "tree_sha": "d68137f23ba7a014a5ee27216de6ce5d9191c4e7"
+    },
+    {
+      "sha": "8d2f514bea0bd0695192ce188e493cf47fa72856",
+      "parents": [
+        "f0ea7f5c34bbcd9fdcd9f585377a7fe4c5ec85bd"
+      ],
+      "tree_sha": "15560572234e783b0ac623df627b8cc369aba9a9"
+    }
+  ],
+  "uv_lock_blob_sha": "7ce82c88e325e35638b75bc20692760b9d237df8",
+  "excluded_paths": [
+    "mavoryx/paper.py",
+    "mavoryx/market/binance_public.py",
+    "mavoryx/market/models.py",
+    "mavoryx/scenario.py",
+    "mavoryx/storage.py",
+    "tests/test_p0_funding_acceptance.py",
+    "tests/test_p0_funding_schedule_acceptance.py"
+  ],
   "acceptance_file_sha256": {
     "research/accept_phase2.py": "275a09842b9b160ac69f089fdf2592dfe9b50880b994d9a5ce794f5d2440076a",
     "research/accept_public_notice_fixtures.py": "b6f3d7e4af98272a0ec5acd4da6154bc023e0ce173b542090cad12514e0a11a6",
     "research/test_agent_acceptance.py": "7c47227e9a50925145377274951d07042220bb01d68d62f4a898fdc487ada9e9",
     "research/test_public_notice_acceptance.py": "2f0880067d83dea97e2129e19eca76fb97adf37ffdfdf711c8811fdf4d80d5a0",
     "research/test_announcement_candidate_acceptance.py": "562596b2603b63c0eb4d64be5873f446fa87d7928a607a9737ce0adfd834fdf5",
-    "scripts/accept_phase2_announcement_integration.py": "79eb524ce486ba02e61b52f37c120c2cf8c009a89109d4cc197f5cd9c4778f0b",
-    "docs/phase2-announcement-integration-acceptance.md": "f3ac0ab116b3cdbe4f8f1f5c78456f381c61b0503c936dcc9935f695815ccd1d"
+    "scripts/accept_phase2_announcement_integration.py": "757f3bcca9d996c4f79232bac67f68be1979dc0cd4b7aff6d9915ecf59b615ed",
+    "docs/phase2-announcement-integration-acceptance.md": "13e8d52f3ee17b7553e2a0d09740c7bd89f2ce462648cafed636fd839bd62f42"
   },
   "suites": [
     {
@@ -136,12 +183,15 @@
   ],
   "xfail_contract": {
     "test": "research.test_public_notice_acceptance.test_pending_product_adapter_contract",
-    "reason": "research.agent has no public-notice version/conflict/threshold contract yet",
-    "scope": "legacy research.agent.recommend_public_notices alias only",
+    "pytest_reason": "research.agent has no public-notice version/conflict/threshold contract yet",
+    "observed_root_cause": "ImportError: cannot import name recommend_public_notices from research.agent",
+    "scope": "legacy recommend_public_notices alias only",
     "current_interfaces_tested": [
       "research.agent.recommend",
       "research.announcements.semantic_evidence"
-    ]
+    ],
+    "import_failure_evidence": "/Users/ztt/orca/workspaces/ai_projects/whitefish-integration/acceptance-evidence/phase2-announcement/05-legacy-alias-import.txt",
+    "import_failure_evidence_sha256": "41ece0ce0c546e2ad3c458e9dd0a53ee918efb09ee4355d9855c14f5af36c4be"
   },
   "result": "passed_with_pending_xfail",
   "exit_status": 0

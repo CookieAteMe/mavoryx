@@ -55,6 +55,15 @@ def run(name: str, command: list[str]) -> dict:
             "counts": counts, "output": output}
 
 
+def git_metadata(commit: str) -> dict:
+    result = subprocess.run(
+        ["git", "show", "-s", "--format=%H%x00%P%x00%T", commit],
+        cwd=ROOT, text=True, capture_output=True, check=True,
+    )
+    full_sha, parents, tree_sha = result.stdout.strip().split("\x00")
+    return {"sha": full_sha, "parents": parents.split(), "tree_sha": tree_sha}
+
+
 def main() -> int:
     started = datetime.now(UTC).isoformat()
     evidence_dir = ROOT / "acceptance-evidence" / "phase2-announcement"
@@ -85,15 +94,33 @@ def main() -> int:
         "phase2_sha": PHASE2_SHA,
         "announcement_sha": ANNOUNCEMENT_SHA,
         "acceptance_source_sha": ACCEPTANCE_SOURCE_SHA,
-        "composition": "clean c921baea archive with research acceptance files overlaid from the 8d2f514 tree; P0 test and implementation paths excluded",
+        "composition": "c3ce778 -> f7696da -> f6dc47c -> c921bae product chain; overlay independent research acceptance files from 8d2f514; exclude P0 implementation and tests",
+        "fixed_commit_metadata": [git_metadata(commit) for commit in (
+            BASELINE_SHA, PHASE2_SHA,
+            "f6dc47c20bb883c5e9eeff9d0c4ba5699329b11e", ANNOUNCEMENT_SHA,
+            ACCEPTANCE_SOURCE_SHA,
+        )],
+        "uv_lock_blob_sha": subprocess.run(
+            ["git", "rev-parse", f"{ANNOUNCEMENT_SHA}:uv.lock"],
+            cwd=ROOT, text=True, capture_output=True, check=True,
+        ).stdout.strip(),
+        "excluded_paths": ["mavoryx/paper.py", "mavoryx/market/binance_public.py",
+                           "mavoryx/market/models.py", "mavoryx/scenario.py",
+                           "mavoryx/storage.py", "tests/test_p0_funding_acceptance.py",
+                           "tests/test_p0_funding_schedule_acceptance.py"],
         "acceptance_file_sha256": files,
         "suites": suites,
         "xfail_contract": {
             "test": "research.test_public_notice_acceptance.test_pending_product_adapter_contract",
-            "reason": "research.agent has no public-notice version/conflict/threshold contract yet",
-            "scope": "legacy research.agent.recommend_public_notices alias only",
+            "pytest_reason": "research.agent has no public-notice version/conflict/threshold contract yet",
+            "observed_root_cause": "ImportError: cannot import name recommend_public_notices from research.agent",
+            "scope": "legacy recommend_public_notices alias only",
             "current_interfaces_tested": ["research.agent.recommend",
                                           "research.announcements.semantic_evidence"],
+            "import_failure_evidence": str(evidence_dir / "05-legacy-alias-import.txt"),
+            "import_failure_evidence_sha256": hashlib.sha256(
+                (evidence_dir / "05-legacy-alias-import.txt").read_bytes()
+            ).hexdigest(),
         },
         "result": "passed_with_pending_xfail" if not failed else "failed",
         "exit_status": 0 if not failed else 1,
