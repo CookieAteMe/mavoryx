@@ -1,1 +1,1 @@
-"""Mavoryx — AI-Powered Crypto Trading Agent."""
+"""Mavoryx research and paper trading. No authenticated exchange adapter."""

@@ -3,7 +3,9 @@ from decimal import Decimal as D
 
 import pytest
 
-from mavoryx.risk import RISK, Account, Plan, assess
+from mavoryx.execution import preview
+from mavoryx.market.models import Level
+from mavoryx.risk import RISK, Account, Plan, assess, reduce_only
 from mavoryx.scenario import scan
 from mavoryx.strategy import FLAT, LONG, SHORT, Strategy, analyze, bracket
 
@@ -85,3 +87,19 @@ def test_btc_not_rounded_up_to_exchange_minimum():
     market = scan()[0]
     plan = Plan("BTCUSDT", LONG, D("50500.10"), D("50000"), D("51500"))
     assert assess(plan, Account(), market.rules, market.quote).reason == "below_notional"
+
+
+def test_sweep_uses_only_visible_capacity_and_adverse_ticks():
+    m, _ = case()
+    asks = (Level(D("60.61"), D(".12")), Level(D("60.63"), D(".13")))
+    book = replace(m.quote.book, asks=asks)
+    match = preview(book, m.rules, True, D(".40"))
+    assert [x.quantity for x in match.fills] == [D(".03"), D(".03")]
+    assert [x.price for x in match.fills] == [D("60.65"), D("60.67")]
+    assert match.fee == match.value * D(".0005")
+    sell = preview(book, m.rules, False, D(".40"))
+    assert sell.fills[0].price < sell.fills[0].book_price
+    reduce_only(LONG, False, D(".40"), D(".01"), m.rules)
+    for buy, qty in [(True, ".01"), (False, ".41"), (False, ".011")]:
+        with pytest.raises(ValueError):
+            reduce_only(LONG, buy, D(".40"), D(qty), m.rules)
