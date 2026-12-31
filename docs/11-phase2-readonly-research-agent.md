@@ -75,3 +75,5 @@ P0 边界还要求三笔及以上结算时缺中间行必须拒绝，以及合�
 固定公告事件时间提交为 `c921baea9456728025c6ec160d9e66e3f4e8f36d`，其父提交是 `f6dc47c20bb883c5e9eeff9d0c4ba5699329b11e`，并以 `f7696da3e862c947e626db3fa3df0b896fa45149` 为祖先。`research/test_announcements.py` 直接调用 `semantic_evidence` 与 `research.agent.recommend`，覆盖带时区标题时间 UTC 归一化、时间缺失/歧义/无效/无时区原因、未来计划事件的观测门、晚到与修订版本的历史隔离。独立附加的 `research/test_announcement_candidate_acceptance.py` 扩展跨来源同事件去重、BTC/ETH/SOL 关联、过期/低置信度/冲突观望、可用时点字段和只读账本/技术基线检查。测试输入使用合成 RSS 和固定 Mock，不能证明真实公告内容、事件语义或模型质量。
 
 事件时间解析只接受标题中唯一完整 ISO 8601 日期时间及显式时区。自然语言日期、时区缩写、缺秒时间、时间区间与正文时间未纳入支持范围，解析不确定时保留空值和原因。
+
+对固定公告提交的隔离复跑从 `git archive c921baea9456728025c6ec160d9e66e3f4e8f36d` 建立临时副本，再叠加本分支的公告验收测试。开发给定的定向命令得到 `40 passed`，公告解析与适配测试得到 `20 passed`，组合全量得到 `178 passed, 1 xfailed, 24 subtests passed`。唯一预期失败是旧契约中的 `recommend_public_notices` 尚不存在；本轮实际推荐集成直接覆盖当前 `research.agent.recommend`。`demo_agent`、`demo_announcements`、`demo_event_time` 均离线退出码 0。以上结果只适用于本地合成 RSS、固定 Mock 和上述完整提交。
