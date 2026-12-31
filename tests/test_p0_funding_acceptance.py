@@ -70,18 +70,20 @@ def test_delayed_complete_batch_follows_partial_fetch_and_retry_is_idempotent(tm
         assert ledger.state.cash == before
         assert len(ledger.state.position.due) == 1
 
-        complete = ledger.add(at + 2_000, rows)
-        expected = -ledger.state.position.original * sum(
+    with Ledger(database, SYNTHETIC) as reopened:
+        assert len(reopened.state.position.due) == 1
+        complete = reopened.add(at + 2_000, rows)
+        expected = -reopened.state.position.original * sum(
             (row.mark_price * row.rate for row in rows), D(0)
         )
-        after_complete = ledger.state.cash
+        after_complete = reopened.state.cash
         assert [item["kind"] for item in complete] == ["funding", "funding", "funding"]
         assert after_complete == before + expected
 
-        with Ledger(database, SYNTHETIC) as reopened:
-            duplicate = reopened.add(at + 3_000, rows)
-            assert duplicate == []
-            assert reopened.state.cash == after_complete
+    with Ledger(database, SYNTHETIC) as reopened:
+        duplicate = reopened.add(at + 3_000, rows)
+        assert duplicate == []
+        assert reopened.state.cash == after_complete
 
 
 def test_batch_with_missing_middle_settlement_is_rejected(tmp_path):
