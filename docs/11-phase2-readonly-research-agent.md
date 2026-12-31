@@ -47,3 +47,9 @@ uv run --locked --offline pytest -p no:cacheprovider -q research/test_agent_acce
 ```
 
 该独立验收仍属于契约夹具与真实 `recommend` 适配覆盖。它不验证真实模型供应商、真实模型延迟或质量、收益增益、真实公告语义、账户数据或交易所下单链路。
+
+## 公告来源与冲突夹具
+
+下一阶段的离线夹具位于 `research/test_public_notice_acceptance.py`，入口为 `uv run --locked --offline python -B -m research.accept_public_notice_fixtures`。它用明确标为合成的 RSS 样例检查来源/事件标识、发布时间、首次观测和版本观测时点、重复事件去重、币种关联、证据过期、同一事件的冲突版本以及低置信度或模型故障时观望，并保留同条件技术动作作为独立对照。
+
+产品尚未定义公告版本冲突策略、跨币种关系模型和置信度阈值，也没有对应的 `recommend` 接口。`test_pending_product_adapter_contract` 因此保持严格预期失败，提醒集成尚未完成。夹具通过只代表这些离线契约样例通过，不表示产品实现已满足这些契约。
