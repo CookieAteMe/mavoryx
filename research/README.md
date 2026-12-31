@@ -77,3 +77,14 @@ uv run --locked --offline pytest -p no:cacheprovider -q research/test_agent.py r
 ```
 
 接口、输入输出契约、证据时效和安全回退见 [Phase 2 使用说明](../docs/11-phase2-readonly-research-agent.md)。
+
+## 7. 公告语义离线样例
+
+公告语义层复用现有 RSS 观测、首见时间和版本记录。离线样例仅使用 `example.test` 合成 RSS，验证点时版本选择、重复归并、币种依据、冲突/歧义/低置信度回退，以及语义结果进入真实 `recommend` 请求。
+
+```sh
+uv run --locked --offline python -B -m research.demo_announcements
+uv run --locked --offline pytest -p no:cacheprovider -q research/test_announcements.py research/test_agent.py research/test_filters.py research/test_news.py
+```
+
+契约和限制见 [Phase 2 使用说明](../docs/11-phase2-readonly-research-agent.md)。

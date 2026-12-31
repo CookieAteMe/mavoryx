@@ -9,7 +9,7 @@ from typing import Callable, Mapping
 from mavoryx.market.models import BAR_MS, MarketSnapshot
 from mavoryx.strategy import FLAT, analyze
 from poc.binance_public_poc import parse_model_advice
-from research.filters import evidence
+from research.announcements import semantic_evidence
 from research.news import stamp
 
 SCHEMA_VERSION = 1
@@ -67,7 +67,7 @@ class ReadOnlyTools:
 
     def news(self) -> list[dict]:
         self._use()
-        _, items = evidence(self._db, self._snapshot.quote.symbol, self._decision_at)
+        _, items = semantic_evidence(self._db, self._snapshot.quote.symbol, self._decision_at)
         return items
 
     def paper(self) -> dict:
@@ -139,7 +139,7 @@ def recommend(
         news = tools.news()
         paper = tools.paper()
         if not news:
-            reason, _ = evidence(db, symbol, cutoff)
+            reason, _ = semantic_evidence(db, symbol, cutoff)
             return base | {"reason": reason, "tool_calls": tools.calls}
 
         finished = stamp(completed_at)

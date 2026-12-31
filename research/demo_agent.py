@@ -20,7 +20,7 @@ def rss() -> bytes:
     published = datetime(2026, 12, 30, 3, 5, tzinfo=UTC).strftime("%a, %d %b %Y %H:%M:%S GMT")
     return f"""<?xml version="1.0" encoding="utf-8"?>
     <rss version="2.0"><channel><item>
-      <title>Bitcoin market update</title>
+      <title>Binance will list Bitcoin (BTC)</title>
       <link>https://example.test/btc-update</link>
       <guid>offline-phase2-btc</guid>
       <pubDate>{published}</pubDate>
