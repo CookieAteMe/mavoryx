@@ -57,6 +57,8 @@ def _quote(data):
     data["book"] = OrderBook(**book)
     for key in ("mark_price", "index_price", "funding_rate"):
         data[key] = D(data[key])
+    data["funding_schedule_ms"] = tuple(data.get("funding_schedule_ms", ()))
+    data["funding_schedule_complete"] = data.get("funding_schedule_complete", False)
     return Quote(**data)
 
 

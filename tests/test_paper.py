@@ -184,12 +184,31 @@ def test_multi_settlement_batch_waits_for_complete_history_and_deduplicates(ledg
     first_due = START + 120000
     second_due = first_due + 28_800_000
     next_due = second_due + 28_800_000
+    schedule = (first_due, second_due, next_due)
     ledger.add(START + 1000, scan(due=first_due))
-    add_quote(ledger, 3000, "60.60", due=first_due)
-    add_quote(ledger, second_due - START + 900, "60.60", due=next_due)
+    add_quote(ledger, 3000, "60.60", due=first_due, funding_schedule=schedule)
+    add_quote(
+        ledger,
+        second_due - START + 900,
+        "60.60",
+        due=next_due,
+        funding_schedule=schedule,
+    )
     assert len(ledger.state.position.due) == 1
-    add_quote(ledger, second_due - START + 2000, "59.00", due=next_due)
-    add_quote(ledger, second_due - START + 4000, "59.00", due=next_due)
+    add_quote(
+        ledger,
+        second_due - START + 2000,
+        "59.00",
+        due=next_due,
+        funding_schedule=schedule,
+    )
+    add_quote(
+        ledger,
+        second_due - START + 4000,
+        "59.00",
+        due=next_due,
+        funding_schedule=schedule,
+    )
     assert ledger.state.position.remaining == 0
     assert report(ledger)["trades"] == 0
     before_settlement = ledger.state.cash
@@ -237,10 +256,23 @@ def test_funding_batch_rejects_missing_middle_settlement(ledger):
     second_due = first_due + 28_800_000
     third_due = second_due + 28_800_000
     next_due = third_due + 28_800_000
+    schedule = (first_due, second_due, third_due, next_due)
     ledger.add(START + 1000, scan(due=first_due))
-    add_quote(ledger, 3000, "60.60", due=first_due)
-    add_quote(ledger, third_due - START + 500, "59.00", due=next_due)
-    add_quote(ledger, third_due - START + 2000, "59.00", due=next_due)
+    add_quote(ledger, 3000, "60.60", due=first_due, funding_schedule=schedule)
+    add_quote(
+        ledger,
+        third_due - START + 500,
+        "59.00",
+        due=next_due,
+        funding_schedule=schedule,
+    )
+    add_quote(
+        ledger,
+        third_due - START + 2000,
+        "59.00",
+        due=next_due,
+        funding_schedule=schedule,
+    )
     assert ledger.state.position.remaining == 0
     before = ledger.state.cash
     first = Funding("SOLUSDT", first_due + 2, D(".001"), D("60"))
@@ -250,6 +282,88 @@ def test_funding_batch_rejects_missing_middle_settlement(ledger):
     assert ledger.state.cash == before
     assert ledger.state.position is not None
     assert report(ledger)["trades"] == 0
+
+
+@pytest.mark.parametrize("interval", [4 * 60 * 60 * 1000, 8 * 60 * 60 * 1000])
+def test_funding_explicit_schedule_supports_four_and_eight_hours(ledger, interval):
+    first_due = START + 120000
+    second_due = first_due + interval
+    next_due = second_due + interval
+    schedule = (first_due, second_due, next_due)
+    ledger.add(START + 1000, scan(due=first_due))
+    add_quote(ledger, 3000, "60.60", due=first_due, funding_schedule=schedule)
+    add_quote(
+        ledger,
+        second_due - START + 500,
+        "59.00",
+        due=next_due,
+        funding_schedule=schedule,
+    )
+    add_quote(
+        ledger,
+        second_due - START + 2000,
+        "59.00",
+        due=next_due,
+        funding_schedule=schedule,
+    )
+    before = ledger.state.cash
+    rows = (
+        Funding("SOLUSDT", first_due + 2, D(".001"), D("60")),
+        Funding("SOLUSDT", second_due + 2, D(".001"), D("59")),
+    )
+    facts = ledger.add(second_due + 3000, rows)
+    assert [D(fact["amount"]) for fact in facts if fact["kind"] == "funding"] == [
+        D("-.02700"),
+        D("-.02655"),
+    ]
+    assert ledger.state.position is None
+    assert ledger.state.cash == before - D(".05355")
+
+
+def test_funding_explicit_uneven_schedule_rejects_missing_middle_then_fills(ledger):
+    first_due = START + 120000
+    second_due = first_due + 4 * 60 * 60 * 1000
+    third_due = second_due + 7 * 60 * 60 * 1000
+    next_due = third_due + 2 * 60 * 60 * 1000
+    schedule = (first_due, second_due, third_due, next_due)
+    ledger.add(START + 1000, scan(due=first_due))
+    add_quote(ledger, 3000, "60.60", due=first_due, funding_schedule=schedule)
+    add_quote(
+        ledger,
+        third_due - START + 500,
+        "59.00",
+        due=next_due,
+        funding_schedule=schedule,
+    )
+    add_quote(
+        ledger,
+        third_due - START + 2000,
+        "59.00",
+        due=next_due,
+        funding_schedule=schedule,
+    )
+    before = ledger.state.cash
+    first = Funding("SOLUSDT", first_due + 2, D(".001"), D("60"))
+    third = Funding("SOLUSDT", third_due + 2, D(".001"), D("59"))
+    with pytest.raises(ValueError):
+        ledger.add(third_due + 3000, (first, third))
+    assert ledger.state.cash == before
+    second = Funding("SOLUSDT", second_due + 2, D(".001"), D("59"))
+    facts = ledger.add(third_due + 4000, (first, second, third))
+    assert len([fact for fact in facts if fact["kind"] == "funding"]) == 3
+    assert ledger.state.position is None
+
+
+def test_funding_without_complete_schedule_is_rejected(ledger):
+    due = START + 120000
+    ledger.add(START + 1000, scan(due=due))
+    add_quote(ledger, 3000, "60.60", due=due, funding_schedule=(), funding_schedule_complete=False)
+    add_quote(ledger, 123000, "59.00", due=due, funding_schedule=(), funding_schedule_complete=False)
+    add_quote(ledger, 125000, "59.00", due=due, funding_schedule=(), funding_schedule_complete=False)
+    row = Funding("SOLUSDT", due + 2, D(".001"), D("59"))
+    with pytest.raises(ValueError):
+        ledger.add(due + 5000, (row,))
+    assert ledger.state.position is None or ledger.state.position.due
 
 
 def test_streak_and_utc_day_limit(ledger):

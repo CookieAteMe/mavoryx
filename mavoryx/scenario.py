@@ -27,9 +27,27 @@ def rules(symbol: str) -> SymbolRules:
     )
 
 
-def quote(at: int, price: str, *, symbol="SOLUSDT", size="5", due=None) -> Quote:
+def quote(
+    at: int,
+    price: str,
+    *,
+    symbol="SOLUSDT",
+    size="5",
+    due=None,
+    funding_schedule=None,
+    funding_schedule_complete=None,
+) -> Quote:
     mid, tick = D(price), rules(symbol).tick_size
     book = OrderBook((Level(mid - tick, D(size)),), (Level(mid + tick, D(size)),), at, at)
+    next_due = due if due is not None else START + 28_800_000
+    schedule = (
+        tuple(funding_schedule)
+        if funding_schedule is not None
+        else ((due,) if due is not None else ())
+    )
+    complete = (
+        funding_schedule_complete if funding_schedule_complete is not None else due is not None
+    )
     return Quote(
         SYNTHETIC,
         symbol,
@@ -38,8 +56,10 @@ def quote(at: int, price: str, *, symbol="SOLUSDT", size="5", due=None) -> Quote
         mid,
         mid,
         D("0.0001"),
-        due if due is not None else START + 28_800_000,
+        next_due,
         book,
+        schedule,
+        complete,
     )
 
 

@@ -70,9 +70,23 @@ def test_filtered_candles_and_actual_history(feed):
     assert tuple(s.quote.symbol for s in snapshots) == SYMBOLS
     assert all(len(s.candles) == 49 and s.boundary == NOW - 5000 for s in snapshots)
     assert snapshots[0].quote.funding_rate == D("-0.00001")
+    assert not snapshots[0].quote.funding_schedule_complete
     assert api.fetch_funding("BTCUSDT", NOW - 100)[0].rate == D("0.0002")
     with pytest.raises(ValueError):
         api.fetch_funding("SOLUSDT", NOW - 100)
+
+
+def test_public_quote_accepts_explicit_funding_schedule(feed):
+    feed[api.PREMIUM]["fundingSchedule"] = [NOW + 1000, NOW + 500000, NOW + 14_401_000]
+    snapshots = api.fetch_markets()
+    assert snapshots[0].quote.funding_schedule_ms == (NOW + 1000, NOW + 500000, NOW + 14_401_000)
+    assert snapshots[0].quote.funding_schedule_complete
+
+
+def test_public_quote_rejects_malformed_funding_schedule(feed):
+    feed[api.PREMIUM]["fundingSchedule"] = [NOW + 1000, NOW + 500]
+    with pytest.raises(ValueError):
+        api.fetch_markets()
 
 
 @pytest.mark.parametrize(

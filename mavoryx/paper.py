@@ -17,7 +17,6 @@ from .risk import DAY_LIMIT, MAX_LOSS, RISK, WALLET, Account, Plan, assess, redu
 from .strategy import FLAT, LONG, SHORT, Strategy, analyze, bracket
 
 DAY_MS = 86_400_000
-FUNDING_INTERVAL_MS = 28_800_000
 ENTRY_TTL_MS = 30_000
 SCAN_WINDOW_MS = 60_000
 
@@ -38,6 +37,8 @@ class Due:
     start_ms: int
     end_ms: int
     quantity: D
+    schedule_ms: tuple[int, ...] = ()
+    schedule_complete: bool = False
 
 
 @dataclass
@@ -60,6 +61,8 @@ class Position:
     exit_after_ms: int = 0
     closed_ms: int = 0
     due: list[Due] = field(default_factory=list)
+    funding_schedule_ms: tuple[int, ...] = ()
+    funding_schedule_complete: bool = False
 
     @property
     def sign(self) -> int:
@@ -97,17 +100,39 @@ class Position:
 
     def observe_funding(self, quote: Quote, at: int):
         # The quantity before this tick's reductions was held through all missed settlements.
-        if self.next_funding_ms and self.next_funding_ms <= at:
-            start_ms = self.next_funding_ms
-            end_ms = start_ms
-            while self.next_funding_ms <= at:
-                end_ms = self.next_funding_ms
-                self.next_funding_ms += FUNDING_INTERVAL_MS
-            self.due.append(Due(start_ms, end_ms, self.remaining))
-        if at < quote.next_funding_time_ms and (
-            not self.next_funding_ms or quote.next_funding_time_ms < self.next_funding_ms
-        ):
-            self.next_funding_ms = quote.next_funding_time_ms
+        self.funding_schedule_complete |= quote.funding_schedule_complete
+        known = sorted(set(self.funding_schedule_ms).union(quote.funding_schedule_ms))
+        if self.next_funding_ms:
+            known = [t for t in known if t >= self.next_funding_ms]
+            if self.next_funding_ms not in known:
+                known.insert(0, self.next_funding_ms)
+            passed = [t for t in known if t <= at]
+            if passed:
+                self.due.append(
+                    Due(
+                        passed[0],
+                        passed[-1],
+                        self.remaining,
+                        tuple(passed),
+                        self.funding_schedule_complete,
+                    )
+                )
+                known = [t for t in known if t > at]
+                self.next_funding_ms = known[0] if known else 0
+        self.funding_schedule_ms = tuple(known)
+        if quote.funding_schedule_complete:
+            for index, due in enumerate(self.due):
+                if due.schedule_complete:
+                    continue
+                schedule = tuple(t for t in quote.funding_schedule_ms if due.start_ms <= t <= at)
+                if schedule and schedule[0] == due.start_ms:
+                    self.due[index] = Due(
+                        due.start_ms,
+                        schedule[-1],
+                        due.quantity,
+                        schedule,
+                        True,
+                    )
 
 
 @dataclass
@@ -286,6 +311,8 @@ class State:
             match.fee,
             verdict.estimated_loss,
             self.cash,
+            funding_schedule_ms=q.funding_schedule_ms,
+            funding_schedule_complete=q.funding_schedule_complete,
         )
         self.pending = None
         self.cash -= match.fee
@@ -331,19 +358,19 @@ class State:
         if not p or not p.due or not rows:
             raise ValueError("no matching liability or settlement")
         due = p.due[0]
-        start_second = due.start_ms // 1000
-        expected_count = (due.end_ms - due.start_ms) // FUNDING_INTERVAL_MS + 1
+        if not due.schedule_complete or not due.schedule_ms:
+            raise ValueError("incomplete funding schedule")
         if (
-            (due.end_ms - due.start_ms) % FUNDING_INTERVAL_MS
-            or len(rows) != expected_count
+            len(rows) != len(due.schedule_ms)
             or any(b.time_ms <= a.time_ms for a, b in pairwise(rows))
         ):
             raise ValueError("missing or duplicate settlement")
         for index, row in enumerate(rows):
+            expected_second = due.schedule_ms[index] // 1000
             if (
                 row.symbol != p.order.plan.symbol
                 or row.time_ms < due.start_ms
-                or row.time_ms // 1000 != (start_second + index * FUNDING_INTERVAL_MS // 1000)
+                or row.time_ms // 1000 != expected_second
                 or row.time_ms > self.last_ms
             ):
                 raise ValueError("unexpected funding event")

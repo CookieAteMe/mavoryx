@@ -207,6 +207,13 @@ def fetch_quote(symbol: str) -> Quote:
     depth = _request(DEPTH, symbol)
     if depth.get("symbol", symbol) != symbol:
         raise ValueError("wrong depth symbol")
+    schedule = mark.get("fundingSchedule")
+    if schedule is None:
+        schedule, schedule_complete = (), False
+    elif isinstance(schedule, list):
+        schedule, schedule_complete = tuple(schedule), True
+    else:
+        raise ValueError("invalid funding schedule")
 
     def levels(key):
         return tuple(Level(number(p), number(q)) for p, q in depth[key])
@@ -221,6 +228,8 @@ def fetch_quote(symbol: str) -> Quote:
         number(mark["lastFundingRate"]),
         mark["nextFundingTime"],
         OrderBook(levels("bids"), levels("asks"), depth["T"], depth["lastUpdateId"]),
+        schedule,
+        schedule_complete,
     )
 
 

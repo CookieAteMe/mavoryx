@@ -131,6 +131,8 @@ class Quote:
     funding_rate: D
     next_funding_time_ms: int
     book: OrderBook
+    funding_schedule_ms: tuple[int, ...] = ()
+    funding_schedule_complete: bool = False
 
     def __post_init__(self) -> None:
         if self.source not in (PUBLIC, SYNTHETIC) or self.symbol not in SYMBOLS:
@@ -139,6 +141,16 @@ class Quote:
         check_rate(self.funding_rate)
         integer(self.next_funding_time_ms)
         integer(self.mark_at_ms)
+        if type(self.funding_schedule_complete) is not bool or not isinstance(
+            self.funding_schedule_ms, tuple
+        ) or self.funding_schedule_complete and not self.funding_schedule_ms:
+            raise ValueError("invalid funding schedule")
+        for t in self.funding_schedule_ms:
+            integer(t)
+        if any(b <= a for a, b in pairwise(self.funding_schedule_ms)):
+            raise ValueError("invalid funding schedule")
+        if self.funding_schedule_complete and self.next_funding_time_ms not in self.funding_schedule_ms:
+            raise ValueError("funding schedule omits next funding")
         self.check_time(self.observed_at_ms)
 
     def check_time(self, now_ms: int) -> None:
