@@ -58,6 +58,14 @@ def test_reported_original_p0_reference_arithmetic_is_exact():
     }
 
 
+def test_reported_three_settlement_closed_fixture_arithmetic_is_exact():
+    quantity = D("0.45")
+    amounts = tuple(-quantity * mark * D("0.001") for mark in (D("60"), D("59"), D("59")))
+    assert amounts == (D("-0.02700"), D("-0.02655"), D("-0.02655"))
+    assert sum(amounts, D(0)) == D("-0.08010")
+    assert D("79.21258775") + sum(amounts, D(0)) == D("79.13248775")
+
+
 def test_delayed_complete_batch_follows_partial_fetch_and_retry_is_idempotent(tmp_path):
     """A partial history is rejected, then a later complete set settles exactly once."""
     database = tmp_path / "p0-delayed.sqlite3"
