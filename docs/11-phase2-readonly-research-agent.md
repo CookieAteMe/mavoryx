@@ -36,3 +36,14 @@ uv run --locked --offline pytest -p no:cacheprovider -q
 ```
 
 当前版本仍只验证离线 Mock 的接口、证据和失败回退，不声称真实模型质量、延迟、收益增量或真实项目公告语义分析已经得到验证。
+
+## 独立验收基线
+
+独立验收脚本只运行固定 Mock、合成行情和临时 SQLite。它额外校验研究建议前后新闻库内容不变、不会调用 Paper 账本写入口或本地执行撮合入口、模块不暴露下单函数，以及 `baseline` 与同一快照直接运行 `mavoryx.strategy.analyze` 的结果完全一致。
+
+```sh
+uv run --locked --offline python -B -m research.accept_phase2
+uv run --locked --offline pytest -p no:cacheprovider -q research/test_agent_acceptance.py
+```
+
+该独立验收仍属于契约夹具与真实 `recommend` 适配覆盖。它不验证真实模型供应商、真实模型延迟或质量、收益增益、真实公告语义、账户数据或交易所下单链路。
