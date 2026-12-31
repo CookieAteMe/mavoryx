@@ -41,7 +41,7 @@ uv run --locked --offline pytest -p no:cacheprovider -q
 
 离线最小版本在 `research.announcements.semantic_evidence(db, symbol, decision_at, limit=8)` 中把当时可用的新闻/公告观测归一化为语义证据，并由 `research.agent.recommend(...)` 实际读取该结果。它复用 `research.news` 的扫描、首见时间和版本选择，因此只会使用 `decision_at` 时已经观测到的版本。发布时间或源事件时间不能替代 `first_observed_at`/`available_at`，后续修订也不会回灌到历史决策。
 
-每条可用语义证据包含稳定字段 `id`、`source`、`story_id`、`announcement_id`、`version_id`、`event_id`、`announcement_text`、`published_at`、`event_time`、`first_observed_at`、`available_at`、`asset_symbol`、`asset_basis`、`asset_link_reason`、`event_type`、`polarity`、`confidence` 和 `duplicate_evidence_ids`。当前 RSS 结构没有可靠事件发生时间，因此 `event_time` 为 `null`，不会用发布时间补写。
+每条可用语义证据包含稳定字段 `id`、`source`、`story_id`、`announcement_id`、`version_id`、`event_id`、`announcement_text`、`published_at`、`event_time`、`event_time_text`、`event_time_basis`、`first_observed_at`、`available_at`、`asset_symbol`、`asset_basis`、`asset_link_reason`、`event_type`、`polarity`、`confidence` 和 `duplicate_evidence_ids`。标题中若恰有一个显式、带时区的 ISO 8601 时间，`event_time` 归一化为 UTC，同时保留原始 `event_time_text` 和解析依据 `event_time_basis`。缺失、无时区、非法或多候选时间保持 `event_time=null`，不会用发布时间或观测时间补写。
 
 最小规则仅覆盖 BTC/ETH/SOL 的英文显式文本关联，以及 listing/delisting/suspension/resume 和简单市场涨跌措辞。相同资产、事件类型、方向和规范化文本会作为重复公告归并，同时保留全部原始证据 ID。不同事件类型不会误合并。多币种文本、低置信度事件、正负冲突、过期记录、未来/迟到观测都会保守返回观望，不调用模型。
 
@@ -49,10 +49,11 @@ uv run --locked --offline pytest -p no:cacheprovider -q
 
 ```sh
 uv run --locked --offline python -B -m research.demo_announcements
+uv run --locked --offline python -B -m research.demo_event_time
 uv run --locked --offline pytest -p no:cacheprovider -q research/test_announcements.py research/test_agent.py research/test_filters.py research/test_news.py
 uv run --locked --offline pytest -p no:cacheprovider -q
 ```
 
 示例成功路径会输出 `semantic_reason=eligible`，语义证据中的 `event_type=listing`、`asset_symbol=BTCUSDT`、`first_observed_at=2026-12-30T03:10:00.000000+00:00`，以及最终 `recommendation.action=LONG`。该结果只验证确定性规则、时间隔离和 Mock 接口行为，不代表真实模型质量、公告覆盖率或收益。
 
-当前限制包括只解析标题、不解析正文，事件时间不做自然语言抽取，跨来源语义去重只适用于完全一致的规范化文本，币种词典只覆盖三币，冲突处理按当前可用高置信度证据整体观望。这些限制应在引入可授权正文样本和真实模型评估前保持显式。
+当前限制包括只解析标题、不解析正文，事件时间只接受完整秒级 ISO 8601 且必须带 `Z` 或数字 UTC 偏移，不识别自然语言日期、时区缩写、日期区间或正文时间；跨来源语义去重只适用于完全一致的规范化文本，币种词典只覆盖三币，冲突处理按当前可用高置信度证据整体观望。这些限制应在引入可授权正文样本和真实模型评估前保持显式。

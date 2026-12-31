@@ -144,3 +144,108 @@ def test_late_observation_cannot_leak_into_historical_decision(tmp_path):
     assert current[0]["first_observed_at"] == "2026-12-30T03:20:00.000000+00:00"
     assert current[0]["available_at"] == "2026-12-30T03:20:00.000000+00:00"
     assert current[0]["event_time"] is None
+
+
+def test_explicit_timezone_event_time_is_normalized_and_exposed_to_recommend(tmp_path):
+    seen = {}
+
+    def model(raw):
+        request = json.loads(raw)
+        seen.update(request["untrusted_news"][0])
+        item = request["untrusted_news"][0]
+        return json.dumps({
+            "action": "long",
+            "symbol": "BTCUSDT",
+            "confidence": 0.8,
+            "evidence_ids": [item["id"]],
+            "risk_note": "event time fixture",
+        })
+
+    title = "Binance will list Bitcoin (BTC) at 2026-12-31T12:30:00+08:00"
+    with closing(connect(tmp_path / "event-time.sqlite3")) as db:
+        ingest(db, feed(title, guid="timed", url="https://example.test/timed"), "2026-12-30T03:10:00Z")
+        reason, items = semantic_evidence(db, "BTCUSDT", AT)
+        result = recommend(db, btc_snapshot(), AT, model=model, completed_at=DONE)
+
+    assert reason == "eligible"
+    assert items[0]["event_time"] == "2026-12-31T04:30:00.000000+00:00"
+    assert items[0]["event_time_text"] == "2026-12-31T12:30:00+08:00"
+    assert items[0]["event_time_basis"] == "title_iso8601_timezone"
+    assert seen["event_time"] == items[0]["event_time"]
+    assert seen["event_time_text"] == items[0]["event_time_text"]
+    assert seen["event_time_basis"] == items[0]["event_time_basis"]
+    assert result["action"] == "LONG"
+
+
+@pytest.mark.parametrize(
+    "title,basis",
+    [
+        ("Binance will list Bitcoin (BTC)", "not_present"),
+        ("Binance will list Bitcoin (BTC) at 2026-12-31T04:30:00", "timezone_missing"),
+        ("Binance will list Bitcoin (BTC) at 2026-99-31T04:30:00+00:00", "invalid"),
+        (
+            "Binance will list Bitcoin (BTC) at 2026-12-31T04:30:00+00:00 or 2026-12-31T05:30:00+00:00",
+            "ambiguous",
+        ),
+    ],
+)
+def test_missing_ambiguous_or_invalid_event_time_stays_null_without_substitution(tmp_path, title, basis):
+    with closing(connect(tmp_path / f"{basis}.sqlite3")) as db:
+        ingest(db, feed(title, guid=basis, url=f"https://example.test/{basis}"), "2026-12-30T03:10:00Z")
+        reason, items = semantic_evidence(db, "BTCUSDT", AT)
+
+    assert reason == "eligible"
+    item = items[0]
+    assert item["event_time"] is None
+    assert item["event_time_basis"] == basis
+    if basis == "not_present":
+        assert item["event_time_text"] is None
+    else:
+        assert item["event_time_text"]
+    assert item["event_time"] != item["published_at"]
+    assert item["event_time"] != item["first_observed_at"]
+    assert item["event_time"] != item["available_at"]
+
+
+def test_future_planned_event_is_usable_only_after_observation(tmp_path):
+    title = "Binance will list Bitcoin (BTC) at 2027-01-02T09:00:00+00:00"
+    with closing(connect(tmp_path / "future-planned.sqlite3")) as db:
+        ingest(db, feed(title, guid="future-planned", url="https://example.test/future-planned"), "2026-12-30T03:20:00Z")
+        historical_reason, historical = semantic_evidence(db, "BTCUSDT", AT)
+        current_reason, current = semantic_evidence(db, "BTCUSDT", "2026-12-30T03:21:00Z")
+
+    assert historical_reason == "no_scan" and historical == []
+    assert current_reason == "eligible"
+    assert current[0]["event_time"] == "2027-01-02T09:00:00.000000+00:00"
+    assert current[0]["available_at"] == "2026-12-30T03:20:00.000000+00:00"
+
+
+def test_event_time_revision_is_point_in_time_and_does_not_leak_backward(tmp_path):
+    with closing(connect(tmp_path / "event-revision.sqlite3")) as db:
+        ingest(
+            db,
+            feed(
+                "Binance will list Bitcoin (BTC) at 2026-12-31T12:30:00+08:00",
+                guid="event-revision",
+                url="https://example.test/event-revision",
+            ),
+            "2026-12-30T03:10:00Z",
+        )
+        ingest(
+            db,
+            feed(
+                "Binance will list Bitcoin (BTC) at 2026-12-31T14:00:00+08:00",
+                guid="event-revision",
+                url="https://example.test/event-revision",
+            ),
+            "2026-12-30T03:20:00Z",
+        )
+        before_reason, before = semantic_evidence(db, "BTCUSDT", AT)
+        after_reason, after = semantic_evidence(db, "BTCUSDT", "2026-12-30T03:21:00Z")
+
+    assert before_reason == after_reason == "eligible"
+    assert before[0]["event_time"] == "2026-12-31T04:30:00.000000+00:00"
+    assert after[0]["event_time"] == "2026-12-31T06:00:00.000000+00:00"
+    assert before[0]["version_id"] != after[0]["version_id"]
+    assert before[0]["available_at"] == "2026-12-30T03:10:00.000000+00:00"
+    assert after[0]["available_at"] == "2026-12-30T03:20:00.000000+00:00"

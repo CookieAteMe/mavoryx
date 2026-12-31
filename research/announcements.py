@@ -4,6 +4,7 @@ import hashlib
 import re
 import sqlite3
 from collections import defaultdict
+from datetime import UTC, datetime
 
 from research.news import eligible, scan_status, stamp
 
@@ -21,6 +22,29 @@ EVENT_PATTERNS = (
     ("market_move", "positive", re.compile(r"\b(?:rall(?:y|ies|ied)|rise|rises|rose|surge|surges|jump|jumps)\b", re.I)),
     ("market_move", "negative", re.compile(r"\b(?:fall|falls|fell|drop|drops|dropped|slump|slumps)\b", re.I)),
 )
+
+EVENT_TIME_TOKEN = re.compile(
+    r"(?<!\d)(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})?)(?!\d)"
+)
+
+
+def _event_time(title: str) -> tuple[str | None, str | None, str]:
+    tokens = EVENT_TIME_TOKEN.findall(title)
+    if not tokens:
+        return None, None, "not_present"
+    if len(tokens) != 1:
+        return None, " | ".join(tokens), "ambiguous"
+
+    raw = tokens[0]
+    if not (raw.endswith("Z") or re.search(r"[+-]\d{2}:\d{2}$", raw)):
+        return None, raw, "timezone_missing"
+    try:
+        parsed = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except ValueError:
+        return None, raw, "invalid"
+    if parsed.utcoffset() is None:
+        return None, raw, "timezone_missing"
+    return parsed.astimezone(UTC).isoformat(timespec="microseconds"), raw, "title_iso8601_timezone"
 
 
 def _asset_link(title: str) -> tuple[str | None, list[str], str]:
@@ -81,6 +105,7 @@ def semantic_evidence(
         if confidence < 0.8 or event_type is None or polarity is None:
             saw_low = True
             continue
+        event_time, event_time_text, event_time_basis = _event_time(title)
         story_id = str(row["evidence_id"].split(":", 3)[1])
         version_id = row["evidence_id"]
         item = {
@@ -92,7 +117,9 @@ def semantic_evidence(
             "version_id": version_id,
             "announcement_text": title,
             "published_at": row["published_at"],
-            "event_time": row.get("event_occurred_at"),
+            "event_time": event_time,
+            "event_time_text": event_time_text,
+            "event_time_basis": event_time_basis,
             "first_observed_at": row["first_seen_at"],
             "available_at": row["available_at"],
             "asset_symbol": linked_symbol,

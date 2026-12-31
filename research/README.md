@@ -80,10 +80,11 @@ uv run --locked --offline pytest -p no:cacheprovider -q research/test_agent.py r
 
 ## 7. 公告语义离线样例
 
-公告语义层复用现有 RSS 观测、首见时间和版本记录。离线样例仅使用 `example.test` 合成 RSS，验证点时版本选择、重复归并、币种依据、冲突/歧义/低置信度回退，以及语义结果进入真实 `recommend` 请求。
+公告语义层复用现有 RSS 观测、首见时间和版本记录。离线样例仅使用 `example.test` 合成 RSS，验证点时版本选择、重复归并、币种依据、显式带时区事件时间的 UTC 归一化、冲突/歧义/低置信度回退，以及语义结果进入真实 `recommend` 请求。事件时间缺失、无时区、非法或多候选时保持为空，证据可用性仍由首次观测与版本时间决定。
 
 ```sh
 uv run --locked --offline python -B -m research.demo_announcements
+uv run --locked --offline python -B -m research.demo_event_time
 uv run --locked --offline pytest -p no:cacheprovider -q research/test_announcements.py research/test_agent.py research/test_filters.py research/test_news.py
 ```
 
